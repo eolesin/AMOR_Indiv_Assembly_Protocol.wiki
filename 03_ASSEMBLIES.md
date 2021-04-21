@@ -4,6 +4,6 @@ We employ MEGAHIT for the assembly. I have elected to process each sample separa
 
 ```
 # On kjempefuru:
-AMOR_2019=
-AMOR_2020='/export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/02_HUMAN_Decontam/'
+AMOR_2019_path='/export/dahlefs/work/Shotgun/Metagenomes_chimneys_2019/01_QC'
+AMOR_2020_path='/export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/02_HUMAN_Decontam/'
 ```
