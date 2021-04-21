@@ -2,4 +2,8 @@ Each sample will be assembled separately. This decision was made after much deli
 
 We employ MEGAHIT for the assembly. I have elected to process each sample separately in a loop, but this could perhaps be better optimized for instance if I were to do this on SAGA, by cutting it into several parallel jobs instead of one large job as I do here. 
 
-
+```
+# On kjempefuru:
+AMOR_2019=
+AMOR_2020='/export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/02_HUMAN_Decontam/'
+```
