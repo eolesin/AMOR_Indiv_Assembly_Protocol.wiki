@@ -16,8 +16,7 @@ while read line;
         R2_suff="-QUALITY_PASSED_R2.fastq"; 
         megahit -1 $mypath$line$R1_suff -2 $mypath$line$R2_suff `\
         --min-contig-len 1000 -m 0.85 -o 03_INDIV_ASSEMBLY/$Dataset -t 40; 
-    done 
-< AMOR_2019
+    done < AMOR_2019
 
 # Then all the 2020 samples we deemed "good"
 while read line; 
@@ -28,8 +27,7 @@ while read line;
         R2_suff="-cleanR2.fq"; 
         megahit -1 $mypath$line$R1_suff -2 $mypath$line$R2_suff \
         --min-contig-len 1000 -m 0.85 -o 03_INDIV_ASSEMBLY/$Dataset -t 40; 
-    done 
-< AMOR_2020
+    done < AMOR_2020
 
 # Then all the iron mat samples
 while read line; 
@@ -40,7 +38,6 @@ while read line;
         R2_suff="-cleanR2.fq"; 
         megahit -1 $mypath$line$R1_suff -2 $mypath$line$R2_suff \
         --min-contig-len 1000 -m 0.85 -o 03_INDIV_ASSEMBLY/$Dataset -t 40; 
-    done 
-< Iron_mats
+    done < Iron_mats
 
 ```
