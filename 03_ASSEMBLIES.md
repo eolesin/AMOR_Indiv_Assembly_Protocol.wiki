@@ -24,13 +24,23 @@ while read line;
     do 
         mypath=$(echo $AMOR_2020_path); 
         Dataset=$(echo $line);
-        R1_suff="-QUALITY_PASSED_R1.fastq"; 
-        R2_suff="-QUALITY_PASSED_R2.fastq"; 
+        R1_suff="-cleanR1.fq"; 
+        R2_suff="-cleanR2.fq"; 
         megahit -1 $mypath$line$R1_suff -2 $mypath$line$R2_suff \
         --min-contig-len 1000 -m 0.85 -o 03_INDIV_ASSEMBLY/$Dataset -t 40; 
     done 
 < AMOR_2020
 
 # Then all the iron mat samples
+while read line; 
+    do 
+        mypath=$(echo $AMOR_2020_path); 
+        Dataset=$(echo $line);
+        R1_suff="-cleanR1.fq"; 
+        R2_suff="-cleanR2.fq"; 
+        megahit -1 $mypath$line$R1_suff -2 $mypath$line$R2_suff \
+        --min-contig-len 1000 -m 0.85 -o 03_INDIV_ASSEMBLY/$Dataset -t 40; 
+    done 
+< Iron_mats
 
 ```
