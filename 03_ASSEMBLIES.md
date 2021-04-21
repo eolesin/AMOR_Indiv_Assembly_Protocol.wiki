@@ -22,7 +22,7 @@ while read line;
 # Then all the 2020 samples we deemed "good"
 while read line; 
     do 
-        mypath=$(echo $AMOR_2019_path); 
+        mypath=$(echo $AMOR_2020_path); 
         Dataset=$(echo $line);
         R1_suff="-QUALITY_PASSED_R1.fastq"; 
         R2_suff="-QUALITY_PASSED_R2.fastq"; 
