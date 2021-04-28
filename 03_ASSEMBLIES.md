@@ -41,3 +41,13 @@ while read line;
     done < Iron_mats
 
 ```
+The program SqueezeMeta pipeline can be used to merge the assemblies. Although this is not the most ideal method to combine assemblies (it could create chimeras that other methods such as co-assembly may be able to avoid) but our dataset is so huge that I'm not sure we'll be able to accomplish the inter-sample comparison any other way. 
+
+```
+# The merged mode of assembly in SqueezeMeta requires unique contig names for each sample so we rename them here with the sample name as prefix plus the counter, in the deflines simplifier in Anv'io.
+while read line; 
+    do 
+        Dataset=$(echo $line);
+        contig_suff="/final.contigs.fa"
+        anvi-script-reformat-fasta -i $Dataset$contig_stuff --simplify-names --prefix $Dataset\
+    done < AMOR_2019
