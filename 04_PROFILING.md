@@ -10,8 +10,15 @@ done
 
 ### 2. Run HMMs and COG database on each
 ```
+# HMMs
 for SET in `cat AMOR_2020_Good`; \
     do anvi-run-hmms --num-threads 40 \
     -c 03_INDIV_ASSEMBLY/$SET/$SET.contigs.db; 
+done
+
+# COGs
+# Run against NCBI COG database
+for file in contigsdbs; \
+    do anvi-run-ncbi-cogs --num-threads 16 -c $file ; 
 done
 ```
