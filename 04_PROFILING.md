@@ -1,4 +1,4 @@
-### For both the 2019 and 2020 samples:
+### 1. Create nice deflines and build the contigs database for both the 2019 and 2020 samples:
 
 ```
 for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2019`; \
