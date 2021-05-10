@@ -2,8 +2,16 @@
 
 ```
 for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2019`; \
-     do anvi-script-reformat-fasta $SET/$SET.final.contigs.fa -l 2500 \
+    do anvi-script-reformat-fasta $SET/$SET.final.contigs.fa -l 2500 \
     --simplify-names -o $SET/$SET.fa; anvi-gen-contigs-database \
     --num-threads 40 -f $SET/$SET.fa -o $SET/$SET.contigs.db; \
+done
+```
+
+### 2. Run HMMs and COG database on each
+```
+for SET in `cat AMOR_2020_Good`; \
+    do anvi-run-hmms --num-threads 40 \
+    -c 03_INDIV_ASSEMBLY/$SET/$SET.contigs.db; 
 done
 ```
