@@ -1,4 +1,4 @@
-# For both the 2019 and 2020 samples:
+### For both the 2019 and 2020 samples:
 
 ```
 for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2019`; \
