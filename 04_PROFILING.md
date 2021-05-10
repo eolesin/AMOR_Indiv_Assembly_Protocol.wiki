@@ -1,4 +1,5 @@
 # For both the 2019 and 2020 samples:
 
-´´´ for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2019`; do anvi-script-reformat-fasta $SET/$SET.final.contigs.fa -l 2500 --simplify-names -o $SET/$SET.fa; anvi-gen-contigs-database --num-threads 40 -f $SET/$SET.fa -o $SET/$SET.contigs.db; done
+´´´
+for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2019`; do anvi-script-reformat-fasta $SET/$SET.final.contigs.fa -l 2500 --simplify-names -o $SET/$SET.fa; anvi-gen-contigs-database --num-threads 40 -f $SET/$SET.fa -o $SET/$SET.contigs.db; done
 ´´´
