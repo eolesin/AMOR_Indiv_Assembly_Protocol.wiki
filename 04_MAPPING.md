@@ -16,7 +16,7 @@ for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2
 done
 ```
 
-### 2. Seocnd, I made a concatenated contigs file that includes all of the samples we want to use in this study.
+### 2. Second, I made a concatenated contigs file that includes all contigs of all samples we want to use in this study.
  I concatenate the contig files using the prefixed contig files in each sample subdirectory. A disadvantage of this
 method is that there are probably many reads that are able to map to many contigs, and this could make the data
 "noisy and difficult" https://groups.google.com/g/anvio/c/G-PXEjqcbmc?pli=1.
@@ -27,6 +27,7 @@ anvi-script-reformat-fasta -l 2500 merged.contigs.fa -o merged.contigs2500.fa
 anvi-gen-contigs-database --num-threads 40 -f merged.contigs2500.fa  -o merged.contigs2500.db
 ```
 
-### 3. Third, I went ahead and mapped all reads from all samples to each individual assembly. This is what I would call
-"co-mapping" rather than "co-assembly". This is for the sake of recovering the maximum number of genomes from 
+### 3. Third, I went ahead and mapped all reads from all samples to each individual assembly. 
+This is what I would call "co-mapping" rather than "co-assembly". 
+This is for the sake of recovering the maximum number of genomes from our samples.
 
