@@ -3,7 +3,8 @@ Please see the sub-coassemblies protocol for details on that
 
 ### 1. Kraken2 profiling of contigs 
 ```
-# Using a file containing all of the contigs from all samples as input
+# Using a file containing all of the contigs from all samples as input:
+
 kraken2 merged.contigs.fa --db standardKraken2 --threads 40 > merged.contigs.kraken2.output
 
 # When this finishes, you have your taxa assignments for each contig. 
