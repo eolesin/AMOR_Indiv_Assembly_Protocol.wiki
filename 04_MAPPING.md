@@ -41,5 +41,5 @@ anvi-gen-contigs-database --num-threads 40 -f merged.contigs2500.fa  -o merged.c
 
 ### 3. Third, I went ahead and mapped all reads from all samples to each individual assembly. 
 This is what I would call "co-mapping" rather than "co-assembly". 
-This is for the sake of recovering the maximum number of genomes from our samples.
+This is for the sake of improving differential coverage information for binning later.
 
