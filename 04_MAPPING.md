@@ -14,6 +14,18 @@ for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2
     --simplify-names -o $SET/$SET.fa; anvi-gen-contigs-database \
     --num-threads 40 -f $SET/$SET.fa -o $SET/$SET.contigs.db; \
 done
+
+# redid the contig databases after reformatting the contigs from each sample with
+# their respective sample name prefixes (changes "-" to "_" in these names):
+for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2020_Good`; \
+    do bar=${SET//-/_}; anvi-script-reformat-fasta $SET/final.contigs.fa -l 1000   \
+    --simplify-names --prefix c_$bar -o $SET/$SET.prefixed.fa;  \
+done
+
+for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2020_Good`; \
+    do anvi-gen-contigs-database --num-threads 40 -f $SET/$SET.prefixed.fa \ 
+    -o $SET/$SET.prefixed.contigs.db& \
+done
 ```
 
 ### 2. Second, I made a concatenated contigs file that includes all contigs of all samples we want to use in this study.
