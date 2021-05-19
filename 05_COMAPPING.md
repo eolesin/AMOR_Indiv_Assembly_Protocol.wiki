@@ -77,7 +77,8 @@ while read line;
     done < AMOR_2020_Good
  ```
 
-Indexing seems... broken or something when I see the result on kjempefuru. I'm not sure why. Maybe 
+Indexing seems... broken or something when I see the result on kjempefuru. I'm not sure why. Some of my 
+2.bt2 files have nothing in them... it looks like it might be related to the conda build. Maybe 
 this is something that SAGA is better suited for, this comapping. It's going really really slowly on 
 kjempefuru. Perhaps doing the mappings as separate slurm jobs is the solution.
 
