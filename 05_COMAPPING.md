@@ -54,6 +54,7 @@ for i in $samples; do mkdir $i; done
 
 
 # Perform the mapping. Each sample has its folder. Each folder contains mapping data for all samples.
+# Weirdly only works when copy and pasted from a txt file.... or as a script:
 while read line;
 	do
 	SET=$(echo $line);
@@ -68,7 +69,7 @@ while read line;
 	-2 02_HUMAN_Decontam/$samp-cleanR2.fq \
 	--no-unal \
 	-S 05_COMAPPING/$SET/$samp.sam;
-	samtools view -F 4 -bS 05_COMAPPING/$SET/$samp.sam > 05_COMAPPING/$SET/$samp-RAW.bam&& 
+	samtools view -F 4 -bS 05_COMAPPING/$SET/$samp.sam > 05_COMAPPING/$SET/$samp-RAW.bam; 
             samtools sort 05_COMAPPING/$SET/$samp-RAW.bam -o 05_COMAPPING/$SET/$samp.bam;     
             samtools index 05_COMAPPING/$SET/$samp.bam;     
             rm 05_COMAPPING/$SET/$samp.sam 05_COMAPPING/$SET/$samp-RAW.bam;    
