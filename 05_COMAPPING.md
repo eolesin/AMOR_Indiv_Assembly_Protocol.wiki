@@ -45,7 +45,9 @@ This is for the sake of improving differential coverage information for binning 
 
 ```
 # Build the bowtie2 databases
-for SET in `cat AMOR_2020_Good`; do bowtie2-build 03_INDIV_ASSEMBLY/$SET/$SET.prefixed.fa 05_COMAPPING/$SET --threads 20; done
+for SET in `cat AMOR_2020_Good`; do bowtie2-build 03_INDIV_ASSEMBLY/$SET/$SET.prefixed.fa \
+ 05_COMAPPING/$SET --threads 20; \
+done
 
 # Create folders for each of the mappings to live, named for the sample used for the assembly mapped to.
 
@@ -58,9 +60,9 @@ for i in $samples; do mkdir $i; done
 while read line;
 	do
 	SET=$(echo $line);
-	samples=$(echo "$(cat AMOR_2020_Good)");          	# return all entries in file
+	samples=$(echo "$(cat AMOR_2020_Good)");        # return all entries in file
     	delimiter=",";          
-    	declare -a Smparray=($(echo $samples | tr "$delimiter" " "));         # create sample name array
+    	declare -a Smparray=($(echo $samples | tr "$delimiter" " ")); # create sample name array
     	for samp in "${Smparray[@]}";
     	do
 	bowtie2 --threads 40 \
@@ -82,9 +84,26 @@ Indexing seems... broken or something when I see the result on kjempefuru. I'm n
 this is something that SAGA is better suited for, this comapping. It's going really really slowly on 
 kjempefuru. Perhaps doing the mappings as separate slurm jobs is the solution.
 
+### CO-MAPPING using slurm jobs
+
 ```
 # copy contig data from kjempefuru to SAGA (within kjempefuru)
 
 tocopy=$(find -type f -name '*.prefixed.fa') # everything's in subdirectories. Annoying.
 scp $tocopy ede041@saga.sigma2.no:/cluster/projects/nn9836k/Metagenomics_AMOR_2020/04_CONTIGS/
+
+# Also copied the simple text files containing the list of sample names to process.
+
+# THEN -- and I'm very happy I took some time to do this... I figured out how to do a thing.
+# 1. I created a template slurm script for the jobs to use, with <samp> where sample names should go.
+# just called it bowtie_template.sh
+# 2. Then I created a script that found / replaced the placeholder with sample names I want, and made
+./Make_child_scripts.sh
+# new baby scripts that had the respective sample name in the script filename.
+# 3. I made a script that calls all the slurm jobs!
+./Submit_slurms.sh
+
+# The first two scripts I just built locally on my machine and uploaded the results to the server. 
+# Only the submission script really needs to be run on the server.
+
 ```
