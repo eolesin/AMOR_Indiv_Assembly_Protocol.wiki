@@ -54,4 +54,24 @@ for i in $samples; do mkdir $i; done
 
 
 # Perform the mapping. Each sample has its folder. Each folder contains mapping data for all samples.
-
+while read line;
+	do
+	SET=$(echo $line);
+	samples=$(echo "$(cat AMOR_2020_Good)");          	# return all entries in file
+    	delimiter=",";          
+    	declare -a Smparray=($(echo $samples | tr "$delimiter" " "));         # create sample name array
+    	for samp in "${Smparray[@]}";
+    	do
+	bowtie2 --threads 40 \
+	-x 05_COMAPPING/$SET \
+	-1 02_HUMAN_Decontam/$samp-cleanR1.fq \
+	-2 02_HUMAN_Decontam/$samp-cleanR2.fq \
+	--no-unal \
+	-S 05_COMAPPING/$SET/$samp.sam;
+	samtools view -F 4 -bS 05_COMAPPING/$SET/$samp.sam > 05_COMAPPING/$SET/$samp-RAW.bam&& 
+            samtools sort 05_COMAPPING/$SET/$samp-RAW.bam -o 05_COMAPPING/$SET/$samp.bam;     
+            samtools index 05_COMAPPING/$SET/$samp.bam;     
+            rm 05_COMAPPING/$SET/$samp.sam 05_COMAPPING/$SET/$samp-RAW.bam;    
+        done;  
+    done < AMOR_2020_Good
+ 
