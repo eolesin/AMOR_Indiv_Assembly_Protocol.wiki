@@ -87,23 +87,34 @@ kjempefuru. Perhaps doing the mappings as separate slurm jobs is the solution.
 ### CO-MAPPING using slurm jobs
 
 ```
+#### BOWTIE BUILD
 # copy contig data from kjempefuru to SAGA (within kjempefuru)
 
 tocopy=$(find -type f -name '*.prefixed.fa') # everything's in subdirectories. Annoying.
 scp $tocopy ede041@saga.sigma2.no:/cluster/projects/nn9836k/Metagenomics_AMOR_2020/04_CONTIGS/
 
 # Also copied the simple text files containing the list of sample names to process.
-
 # THEN -- and I'm very happy I took some time to do this... I figured out how to do a thing.
 # 1. I created a template slurm script for the jobs to use, with <samp> where sample names should go.
 # just called it bowtie_template.sh
 # 2. Then I created a script that found / replaced the placeholder with sample names I want, and made
+
 ./Make_child_scripts.sh
+
 # new baby scripts that had the respective sample name in the script filename.
 # 3. I made a script that calls all the slurm jobs!
+
 ./Submit_slurms.sh
 
 # The first two scripts I just built locally on my machine and uploaded the results to the server. 
 # Only the submission script really needs to be run on the server.
+
+##### BOWTIE2 MAPPING
+
+# Next, comes the actual mapping step. 
+# Within the COMAPPING directory where the bowtie indexes are, create directories called after each sample.
+
+for i in $samples; do mkdir $i; done
+
 
 ```
