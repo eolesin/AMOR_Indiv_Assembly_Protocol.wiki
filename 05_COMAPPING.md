@@ -47,5 +47,9 @@ This is for the sake of improving differential coverage information for binning 
 # Build the bowtie2 databases
 for SET in `cat AMOR_2020_Good`; do bowtie2-build 03_INDIV_ASSEMBLY/$SET/$SET.prefixed.fa 05_COMAPPING/$SET --threads 20; done
 
+# Create folders for each of the mappings to live, named for the sample used for the assembly mapped to.
+for i in $samples; do mkdir $i; done
+
+
 # Perform the mapping. Each sample has its folder. Each folder contains mapping data for all samples.
 
