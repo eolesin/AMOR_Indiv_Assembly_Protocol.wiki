@@ -48,6 +48,8 @@ This is for the sake of improving differential coverage information for binning 
 for SET in `cat AMOR_2020_Good`; do bowtie2-build 03_INDIV_ASSEMBLY/$SET/$SET.prefixed.fa 05_COMAPPING/$SET --threads 20; done
 
 # Create folders for each of the mappings to live, named for the sample used for the assembly mapped to.
+
+samples=$(echo "$(cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2020_Good)")
 for i in $samples; do mkdir $i; done
 
 
