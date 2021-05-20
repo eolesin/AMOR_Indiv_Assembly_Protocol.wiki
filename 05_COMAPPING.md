@@ -94,7 +94,8 @@ tocopy=$(find -type f -name '*.prefixed.fa') # everything's in subdirectories. A
 scp $tocopy ede041@saga.sigma2.no:/cluster/projects/nn9836k/Metagenomics_AMOR_2020/04_CONTIGS/
 
 # Also copied the simple text files containing the list of sample names to process.
-# THEN -- and I'm very happy I took some time to do this... I figured out how to do a thing.
+# THEN -- and I'm very happy I took some time to do this... I figured out how to do a thing:
+# reference: https://www.blopig.com/blog/2020/02/using-slurm-a-little-bit-more-efficiently/
 # 1. I created a template slurm script for the jobs to use, with <samp> where sample names should go.
 # just called it bowtie_template.sh
 # 2. Then I created a script that found / replaced the placeholder with sample names I want, and made
