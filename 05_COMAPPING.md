@@ -27,7 +27,29 @@ for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2
     -o $SET/$SET.prefixed.contigs.db& \
 done
 ```
-
+### Mapped each sample to its assembly
+```
+while read line;
+	do
+	SET=$(echo $line);
+	samples=$(echo "$(cat AMOR_2020_Good)");        # return all entries in file
+#    	delimiter=",";          
+#    	declare -a Smparray=($(echo $samples | tr "$delimiter" " ")); # create sample name array
+#    	for samp in "${Smparray[@]}";
+#    	do
+	bowtie2 --threads 40 \
+	-x 05_COMAPPING/$SET \
+	-1 02_HUMAN_Decontam/$SET-cleanR1.fq \
+	-2 02_HUMAN_Decontam/$SET-cleanR2.fq \
+	--no-unal \
+	-S 05_COMAPPING/$SET/$SET.sam;
+	samtools view -F 4 -bS 05_COMAPPING/$SET/$SET.sam > 05_COMAPPING/$SET/$SET-RAW.bam; 
+            samtools sort 05_COMAPPING/$SET/$SET-RAW.bam -o 05_COMAPPING/$SET/$SET.bam;     
+            samtools index 05_COMAPPING/$SET/$SET.bam;     
+            rm 05_COMAPPING/$SET/$SET.sam 05_COMAPPING/$SET/$SET-RAW.bam;    
+#        done;  
+    done < AMOR_2020_Good
+```
 ### 2. Second, I made a concatenated contigs file that includes all contigs of all samples we want to use in this study.
  I concatenate the contig files using the prefixed contig files in each sample subdirectory. A disadvantage of this
 method is that there are probably many reads that are able to map to many contigs, and this could make the data
