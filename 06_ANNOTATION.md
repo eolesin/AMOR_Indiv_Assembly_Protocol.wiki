@@ -14,4 +14,7 @@ for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2
     do anvi-run-kegg-kofams -c 03_INDIV_ASSEMBLY/$SET/$SET.prefixed.contigs.db    \
     --kegg-data-dir /export/dahlefs/work/Databases/2021-04-22_KOFAM-DB -T 40; \
 done
+
+# Estimate metabolism 
+
 ```
