@@ -49,6 +49,23 @@ while read line;
             rm 05_COMAPPING/$SET/$SET.sam 05_COMAPPING/$SET/$SET-RAW.bam;    
 #        done;  
     done < AMOR_2020_Good
+
+# For 2019 samples, made a symlink to the QC'ed data and ran their own loop
+while read line;
+	do
+	SET=$(echo $line);
+	samples=$(echo "$(cat AMOR_2019)");        # return all entries in file
+	bowtie2 --threads 40 \
+	-x 05_COMAPPING/$SET \
+	-1 05_COMAPPING/01_QC/$SET-QUALITY_PASSED_R1.fastq \
+	-2 05_COMAPPING/01_QC/$SET-QUALITY_PASSED_R2.fastq \
+	--no-unal \
+	-S 05_COMAPPING/$SET/$SET.sam;
+	samtools view -F 4 -bS 05_COMAPPING/$SET/$SET.sam > 05_COMAPPING/$SET/$SET-RAW.bam; 
+            samtools sort 05_COMAPPING/$SET/$SET-RAW.bam -o 05_COMAPPING/$SET/$SET.bam;     
+            samtools index 05_COMAPPING/$SET/$SET.bam;     
+            rm 05_COMAPPING/$SET/$SET.sam 05_COMAPPING/$SET/$SET-RAW.bam;    
+    done < AMOR_2019
 ```
 ### 2. Second, I made a concatenated contigs file that includes all contigs of all samples we want to use in this study.
  I concatenate the contig files using the prefixed contig files in each sample subdirectory. A disadvantage of this
