@@ -1,6 +1,6 @@
 ### Gene annotation 
 
-´´´
+```
 cd 03_INDIV_ASSEMBLY/
 for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2020_Good`; \
     do anvi-get-sequences-for-gene-calls -c $SET/$SET.prefixed.contigs.db \
@@ -11,4 +11,4 @@ done
 cd ..
 # run kegg - kofams
 for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2020_Good`;     do anvi-run-kegg-kofams -c 03_INDIV_ASSEMBLY/$SET/$SET.prefixed.contigs.db     --kegg-data-dir /export/dahlefs/work/Databases/2021-04-22_KOFAM-DB -T 40; done
-´´´
+```
