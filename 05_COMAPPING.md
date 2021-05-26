@@ -83,45 +83,21 @@ This is what I would call "co-mapping" rather than "co-assembly".
 This is for the sake of improving differential coverage information for binning later.
 
 ```
-# Build the bowtie2 databases
-for SET in `cat AMOR_2020_Good`; do bowtie2-build 03_INDIV_ASSEMBLY/$SET/$SET.prefixed.fa \
- 05_COMAPPING/$SET --threads 20; \
-done
 
-# Create folders for each of the mappings to live, named for the sample used for the assembly mapped to.
 
-samples=$(echo "$(cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2020_Good)")
+# Decided to switch over to the SAGA server for this task. Bowtie does not parallelize.
+# this means that we are either SOL (on kjempefuru) or we need HPC.
+# So I recreated the indices on SAGA.
+
+# Create folders for each of the mappings to live, named for the assembly sample mapped to.
+
+samples=$(echo "$(cat /cluster/projects/nn9836k/Metagenomics_AMOR_2020/05_COMAPPING/AMOR_2020_Good)")
 for i in $samples; do mkdir $i; done
 
-
-# Perform the mapping. Each sample has its folder. Each folder contains mapping data for all samples.
-# Weirdly only works when copy and pasted from a txt file.... or as a script:
-while read line;
-	do
-	SET=$(echo $line);
-	samples=$(echo "$(cat AMOR_2020_Good)");        # return all entries in file
-    	delimiter=",";          
-    	declare -a Smparray=($(echo $samples | tr "$delimiter" " ")); # create sample name array
-    	for samp in "${Smparray[@]}";
-    	do
-	bowtie2 --threads 40 \
-	-x 05_COMAPPING/$SET \
-	-1 02_HUMAN_Decontam/$samp-cleanR1.fq \
-	-2 02_HUMAN_Decontam/$samp-cleanR2.fq \
-	--no-unal \
-	-S 05_COMAPPING/$SET/$samp.sam;
-	samtools view -F 4 -bS 05_COMAPPING/$SET/$samp.sam > 05_COMAPPING/$SET/$samp-RAW.bam; 
-            samtools sort 05_COMAPPING/$SET/$samp-RAW.bam -o 05_COMAPPING/$SET/$samp.bam;     
-            samtools index 05_COMAPPING/$SET/$samp.bam;     
-            rm 05_COMAPPING/$SET/$samp.sam 05_COMAPPING/$SET/$samp-RAW.bam;    
-        done;  
-    done < AMOR_2020_Good
- ```
-
-Indexing seems... broken or something when I see the result on kjempefuru. I'm not sure why. Some of my 
-2.bt2 files have nothing in them... it looks like it might be related to the conda build. Maybe 
-this is something that SAGA is better suited for, this comapping. It's going really really slowly on 
-kjempefuru. Perhaps doing the mappings as separate slurm jobs is the solution.
+# Build the bowtie2 databases
+for SET in `cat AMOR_2020_Good`; do bowtie2-build 03_INDIV_ASSEMBLY/$SET/$SET.prefixed.fa \
+ 05_COMAPPING/INDICES/$SET --threads 20; \
+done
 
 ### CO-MAPPING using slurm jobs
 
@@ -141,7 +117,40 @@ scp $tocopy ede041@saga.sigma2.no:/cluster/projects/nn9836k/Metagenomics_AMOR_20
 
 ./Make_child_scripts.sh
 
-# new baby scripts that had the respective sample name in the script filename.
+# new baby scripts that had the respective sample name in the script filename. They all look like
+# the template, with respective sample info filled in like so:
+
+#!/usr/bin/bash
+# every job must be accounted for
+#SBATCH --account=nn9836k
+#SBATCH --job-name=14ROV7-A_to_12ROV10-HD34D
+
+# every job requires some specification of the number of cores to be used
+#SBATCH --ntasks=1
+# every job requires some specification of the memory (RAM) it needs
+#SBATCH --cpus-per-task=8
+#SBATCH --mem-per-cpu=5G
+# every job requires a runtime limit
+#SBATCH --time=5:00:00
+
+# setting up software environment
+module purge
+module load Bowtie2/2.4.2-GCC-10.2.0
+module load SAMtools/1.11-GCC-10.2.0
+
+# set up paths
+INDEX_PATH="/cluster/projects/nn9836k/Metagenomics_AMOR_2020/05_COMAPPING/INDICES"
+READS_PATH="/cluster/projects/nn9836k/Metagenomics_AMOR_2020/02_NOHUMAN"
+COMAP_PATH="/cluster/projects/nn9836k/Metagenomics_AMOR_2020/05_COMAPPING"
+# Run bowtie2 on the data 
+ bowtie2 --threads 40 -x ${INDEX_PATH}/12ROV10-HD34D \
+     -1 ${READS_PATH}/14ROV7-A-cleanR1.fq -2 ${READS_PATH}/14ROV7-A-cleanR2.fq \
+     --no-unal -S ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A.sam
+samtools view -F 4 -bS ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A.sam > ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A-RAW.bam
+samtools sort ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A-RAW.bam -o ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A.bam
+samtools index ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A.bam
+rm ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A.sam ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A-RAW.bam
+
 # 3. I made a script that calls all the slurm jobs!
 
 ./Submit_slurms.sh
