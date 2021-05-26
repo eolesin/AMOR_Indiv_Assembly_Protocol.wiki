@@ -159,11 +159,4 @@ rm ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A.sam ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A
 # The first two scripts I just built locally on my machine and uploaded the results to the server. 
 # Only the submission script really needs to be run on the server.
 
-##### BOWTIE2 MAPPING
-
-# Next, comes the actual mapping step. 
-# Within the COMAPPING directory where the bowtie indexes are, create directories called after each sample.
-
-for i in $samples; do mkdir $i; done
-
 ```
