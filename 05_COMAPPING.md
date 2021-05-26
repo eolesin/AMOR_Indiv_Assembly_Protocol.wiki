@@ -98,6 +98,7 @@ for i in $samples; do mkdir $i; done
 for SET in `cat AMOR_2020_Good`; do bowtie2-build 03_INDIV_ASSEMBLY/$SET/$SET.prefixed.fa \
  05_COMAPPING/INDICES/$SET --threads 20; \
 done
+```
 
 ### CO-MAPPING using slurm jobs
 
@@ -164,6 +165,5 @@ rm ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A.sam ${COMAP_PATH}/12ROV10-HD34D/14ROV7-A
 # Within the COMAPPING directory where the bowtie indexes are, create directories called after each sample.
 
 for i in $samples; do mkdir $i; done
-
 
 ```
