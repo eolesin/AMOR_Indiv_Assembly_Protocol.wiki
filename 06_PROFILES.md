@@ -64,8 +64,61 @@ done
 ```
 ./Make_child_scripts_indivprofiles.sh
 ```
+script code: 
+```
+#!/bin/bash
+### This script creates individual sbatch files for each sample to run
+
+cd 06_PROFILES
+
+# Not very graceful, but making a template for each assembly first from the main template.
+assembly=$(echo "$(cat AMOR_2020_Good)")
+
+declare -a ASsmb_array=($(echo $assembly));         # create assembly name array
+
+# replace the placeholder in the template file with the names you want for each sample.
+for assembly in "${ASsmb_array[@]}";
+    do sed "s/<assembly>/${assembly}/g" "profile_temp.sh" > "${assembly}/profile_${assembly}_temp.sh";
+done
+
+
+# Then move on and create the final job scripts
+samples=$(echo "$(cat AMOR_2020_Good)");
+declare -a Smp_array=($(echo $samples));         # create sample name array
+
+
+# Replace sample name placeholder in the assembly template file in nested loop.
+for assembly in "${ASsmb_array[@]}"; do
+# replace the placeholder in the template file with the names you want for each sample.
+    for samp in "${Smp_array[@]}";
+        do sed "s/<samp>/${samp}/g" "${assembly}/profile_${assembly}_temp.sh" > "${assembly}/profile_${samp}_to_${assembly}.sh";
+    done;
+    rm "${assembly}/profile_${assembly}_temp.sh";
+done
+
+```
 
 4. Then run the script that recursively submits the jobs.I decided to divide the list of samples into 5 parts and run them with fewer at once, just to know that if I needed to adjust any parameters, I would be wasting fewer resources.
 ```
 ./Submit_slurms_indivprofile.sh
+```
+script code:
+```
+#!/bin/bash
+### This script submits sbatch scripts, one for each sample
+
+cd 06_PROFILES/
+
+assembly=$(echo "$(cat AMOR_2020_Good)") # I split this into Part1, 2, 3, 4, 5 when performing.
+samples=$(echo "$(cat AMOR_2020_Good)");
+
+declare -a ASsmb_array=($(echo $assembly));
+declare -a Smp_array=($(echo $samples));
+
+for assembly in "${ASsmb_array[@]}"; do
+# replace the placeholder in the template file with the names you want for each sample.
+    for samp in "${Smp_array[@]}";
+        do sbatch "${assembly}/profile_${samp}_to_${assembly}.sh";
+    done;
+done
 ```
