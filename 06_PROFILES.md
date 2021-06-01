@@ -1,6 +1,6 @@
 ### Profiling completed on SAGA
 
-# 1. I created a template shell script to base all the rest on: profile_temp.sh
+1. I created a template shell script to base all the rest on: profile_temp.sh
 
 ```
 #!/usr/bin/bash
