@@ -1,4 +1,4 @@
-### Gene annotation 
+### Gene annotation (on kjempefuru)
 
 ```
 cd 03_INDIV_ASSEMBLY/
