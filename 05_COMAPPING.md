@@ -23,8 +23,8 @@ for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2
 done
 
 for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2020_Good`; \
-    do anvi-gen-contigs-database --num-threads 40 -f $SET/$SET.prefixed.fa \ 
-    -o $SET/$SET.prefixed.contigs.db& \
+    do anvi-gen-contigs-database --num-threads 40 -f $SET/$SET.prefixed.fa \
+    -o $SET/$SET.prefixed.contigs.db;
 done
 ```
 ### Mapped each sample to its assembly
