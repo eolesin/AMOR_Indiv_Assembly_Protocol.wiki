@@ -1,3 +1,8 @@
+### Run HMMs on for single-copy core genes for each sample contig set.
+```
+for i in `cat AMOR_2020_Good`; do anvi-run-hmms -c 03_INDIV_ASSEMBLY/${i}/${i}.prefixed.contigs.db; done
+```
+
 ### Gene annotation (on kjempefuru)
 
 ```
