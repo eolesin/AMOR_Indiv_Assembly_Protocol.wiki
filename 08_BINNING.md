@@ -2,7 +2,7 @@
 
 first three done on SAGA, dastool used on kjempefuru when the driver wouldn't function properly without more resources I couldn't figure out how to properly allocate.
 
-´´´
+```
 #!/usr/bin/bash
 # every job must be accounted for
 #SBATCH --account=nn9836k
@@ -91,4 +91,4 @@ MERGED_PROFILE_PATH="/cluster/projects/nn9836k/Metagenomics_AMOR_2020/07_MERGED_
 
 
 anvi-cluster-contigs -c ${ASSEMBLY_PATH}/14ROV7-D/14ROV7-D.prefixed.contigs.db -p ${MERGED_PROFILE_PATH}/14ROV7-D-MERGED-PROFILE/PROFILE.db -C concoct -T 20 --driver concoct --just-do-it; anvi-cluster-contigs -c ${ASSEMBLY_PATH}/14ROV7-D/14ROV7-D.prefixed.contigs.db -p ${MERGED_PROFILE_PATH}/14ROV7-D-MERGED-PROFILE/PROFILE.db -C metabat2 -T 20 --driver metabat2 --just-do-it; anvi-cluster-contigs -c ${ASSEMBLY_PATH}/14ROV7-D/14ROV7-D.prefixed.contigs.db -p ${MERGED_PROFILE_PATH}/14ROV7-D-MERGED-PROFILE/PROFILE.db -C maxbin2 -T 20 --driver maxbin2 --just-do-it
-´´´
+```
