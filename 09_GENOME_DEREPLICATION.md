@@ -1,7 +1,9 @@
-# Run anvi-summarize on the dastool consensus bins to get the genomes out of anvio and into FASTA format.
+# Run anvi-summarize on the dastool consensus bins 
+Do this to get the genomes out of anvio and into FASTA format.
 
 
-# Rename the bin contigs to include the original sample name in addition to the bin info. Within the ANVI-SUMMARIZE output folder:
+#Rename the bin contigs 
+Include the original sample name in addition to the bin info. Within the ANVI-SUMMARIZE output folder:
 ```
 for i in `cat AMOR_2020_Good`; 
     do 
