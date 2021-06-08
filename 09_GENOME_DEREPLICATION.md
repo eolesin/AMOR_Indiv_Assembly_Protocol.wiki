@@ -33,6 +33,7 @@ grep "MAG_" genome_paths >> MAGS_for_derep
 
 # Dereplicate the genomes
 ```
+cd DREP_MAGS     # this will be working directory, which is declared at the end of the dRep command
 dRep dereplicate -p 60 -g $MAG_path/genome_paths -l 10000 \
 -comp 80 -con 10 -sa 0.98 --multiround_primary_clustering --run-tertiary_clustering .
 ```
