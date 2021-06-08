@@ -25,6 +25,8 @@ done
 
 # Create full file path list of all genomes.
 ```
-# Within the ANVI-SUMMARIZE output folder:
+# Within the MAGS output folder:
 for i in pwd; do find ~+ -type f -name "*-contigs.fa"; done >> genome_paths
+grep "MAG_" genome_paths >> MAGS_for_derep
+
 ```
