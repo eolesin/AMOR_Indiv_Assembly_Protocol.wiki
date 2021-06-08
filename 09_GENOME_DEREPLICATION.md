@@ -1,7 +1,11 @@
 # Run anvi-summarize on the dastool consensus bins 
 Do this to get the genomes out of anvio and into FASTA format.
 ```
-for i in `cat AMOR_2020_Good`; do anvi-summarize -p ${MERGED_PATH}${i}-MERGED-PROFILE/PROFILE.db -c ${CONTIG_PATH}${i}/${i}.prefixed.contigs.db --reformat-contig-names -C dastool -o $i; done
+for i in `cat AMOR_2020_Good`; do \
+anvi-summarize -p ${MERGED_PATH}${i}-MERGED-PROFILE/PROFILE.db \
+-c ${CONTIG_PATH}${i}/${i}.prefixed.contigs.db --reformat-contig-names \
+ -C dastool -o $i; 
+done
 ```
 
 
