@@ -2,7 +2,7 @@
 Do this to get the genomes out of anvio and into FASTA format.
 
 
-#Rename the bin contigs 
+# Rename the bin contigs 
 Include the original sample name in addition to the bin info. Within the ANVI-SUMMARIZE output folder:
 ```
 for i in `cat AMOR_2020_Good`; 
