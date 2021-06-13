@@ -37,3 +37,9 @@ cd DREP_MAGS     # this will be working directory, which is declared at the end 
 dRep dereplicate -p 60 -g $MAG_path/genome_paths -l 10000 \
 -comp 80 -con 10 -sa 0.98 --multiround_primary_clustering --run-tertiary_clustering .
 ```
+
+# Taxonomically annotate the genomes
+```
+gtdbtk classify_wf --genome_dir /cluster/projects/nn9836k/Metagenomics_AMOR_2020/09_MAGS/DREP_MAGS/COMP_70/dereplicated_genomes/ --out_dir /cluster/projects/nn9836k/Metagenomics_AMOR_2020/09_MAGS/DREP_MAGS/COMP_70/gtdbtk_out --cpus 20
+```
+
