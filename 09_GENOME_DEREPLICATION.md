@@ -40,6 +40,8 @@ dRep dereplicate -p 60 -g $MAG_path/genome_paths -l 10000 \
 
 # Taxonomically annotate the genomes
 ```
+for f in *.fa; do mv -- "$f" "${f%.fa}.fna"; done
+
 gtdbtk classify_wf \
 --genome_dir /cluster/projects/nn9836k/Metagenomics_AMOR_2020/09_MAGS/DREP_MAGS/COMP_70/dereplicated_genomes/ \
 --out_dir /cluster/projects/nn9836k/Metagenomics_AMOR_2020/09_MAGS/DREP_MAGS/COMP_70/gtdbtk_out --cpus 20
