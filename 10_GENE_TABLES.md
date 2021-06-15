@@ -5,7 +5,10 @@ The idea here is to get the coverages from each sample for genes and later match
 # 1. Create a collection that encompasses all of your contigs to add to your profile
 This will make one synthetic "bin".
 ```
-for i in `cat AMOR_2020_Good`; do anvi-script-add-default-collection -c 03_INDIV_ASSEMBLY/${i}/${i}.prefixed.contigs.db -p 04_INDIV_PROFILES/06_PROFILES/${i}/${i}_to_${i}/PROFILE.db -C ALL_CONTIGS -b ALL_CONTIGS; done
+for i in `cat AMOR_2020_Good`; do anvi-script-add-default-collection \
+-c 03_INDIV_ASSEMBLY/${i}/${i}.prefixed.contigs.db \
+-p 04_INDIV_PROFILES/06_PROFILES/${i}/${i}_to_${i}/PROFILE.db \
+ -C ALL_CONTIGS -b ALL_CONTIGS; done
 ```
 
 # 2. Export gene coverage values from each of the 47 assemblies.
