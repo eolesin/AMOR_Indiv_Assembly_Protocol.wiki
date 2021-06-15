@@ -17,7 +17,7 @@ done
 cd ..
 for i in `cat AMOR_2020_Good`; 
 do anvi-run-pfams -c 03_INDIV_ASSEMBLY/${i}/${i}.prefixed.contigs.db \
---pfam-data-dir /export/dahlefs/work/Databases/2021-06-15_Pfams-DB/; 
+--pfam-data-dir /export/dahlefs/work/Databases/2021-06-15_Pfams-DB/ -T 60; 
 done
 
 # run kegg - kofams using the dev version of Anvi'o from Achim's anvio-dev conda env.
