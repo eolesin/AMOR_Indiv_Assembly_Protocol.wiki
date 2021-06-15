@@ -16,6 +16,6 @@ for i in `cat AMOR_2020_Good`; do anvi-script-add-default-collection \
 for i in `cat AMOR_2020_Good`; do anvi-summarize \
 -c 03_INDIV_ASSEMBLY/${i}/${i}.prefixed.contigs.db \
 -p 04_INDIV_PROFILES/06_PROFILES/${i}/${i}_to_${i}/PROFILE.db \
--o 10_GENE_TABLES --init-gene-coverages --report-aa-seqs-for-gene-calls; \
+-o 10_GENE_TABLES --init-gene-coverages --report-aa-seqs-for-gene-calls; 
 done
 ```
