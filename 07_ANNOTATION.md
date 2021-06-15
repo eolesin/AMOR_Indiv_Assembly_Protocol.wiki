@@ -13,7 +13,12 @@ for SET in `cat /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/AMOR_2
     -o $SET/$SET.prefixed.aminoacidseqs.fa; \
 done
 
+# using Pfams
 cd ..
+for i in `cat AMOR_2020_Good`; 
+do anvi-run-pfams -c 03_INDIV_ASSEMBLY/${i}/${i}.prefixed.contigs.db \
+--pfam-data-dir /export/dahlefs/work/Databases/2021-06-15_Pfams-DB/; 
+done
 
 # run kegg - kofams using the dev version of Anvi'o from Achim's anvio-dev conda env.
 
