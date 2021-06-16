@@ -58,7 +58,7 @@ anvi-cluster-contigs -c ${ASSEMBLY_PATH}/<assembly>/<assembly>.prefixed.contigs.
 
 And find the "optimal" bins using DasTool.
 ```
-for i in `cat Iron_mats_Good`; do anvi-cluster-contigs -c ${ASSEMBLY_PATH}/${i}/${i}.prefixed.contigs.db \
--p ${MERGED_PROFILE_PATH}/${i}-MERGED-PROFILE/PROFILE.db -C dastool -T 60 --driver dastool -S concoct,\
- metabat2, maxbin2 --just-do-it; done
+for i in `cat AMOR_2020_Good`; do anvi-cluster-contigs -c ${ASSEMBLY_PATH}/${i}/${i}.prefixed.contigs.db \
+-p ${MERGED_PROFILE_PATH}/${i}-MERGED-PROFILE/PROFILE.db -C dastool -T 60 --driver dastool \
+ -S concoct,metabat2,maxbin2 --just-do-it; done
 ```
