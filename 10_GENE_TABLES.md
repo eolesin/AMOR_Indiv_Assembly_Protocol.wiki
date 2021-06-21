@@ -33,12 +33,19 @@ gene_callers_id	contig	start	stop	direction	KEGG_Class	KEGG_Class (ACCESSION)	KO
 ```
 # 4. Edit the tables to include sample names as columns, and then to only consist of columns you want to process.
 ```
+# add filename as a column
+for i in `cat AMOR_2020_Good`; do awk '{print FILENAME (NF?" ":"") $0}' \
+${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt > $i_gene_calls.txt ; done
+
+# get rid of the filepath info behind sample name.
 for i in `cat AMOR_2020_Good`; 
 do sed -i 's#/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt##g' ${i}_gene_calls.txt ; 
 done
 
-for i in `cat AMOR_2020_Good`; do awk '{print $0,$1,$6,$8,$9,$11}' \
-${i}_gene_calls.txt >> ${i}_gene_calls_short.txt;
+# Replace the name of the sample with "SampleName" in the file header.
+for i in `cat AMOR_2020_Good`; 
+do sed '0,/${i}/s//SampleName/' \
+${i}_gene_calls.txt > ${i}_gene_calls_new.txt; 
 done
 
 ```
