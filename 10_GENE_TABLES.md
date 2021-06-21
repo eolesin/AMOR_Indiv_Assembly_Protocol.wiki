@@ -42,10 +42,4 @@ for i in `cat AMOR_2020_Good`;
 do sed -i 's#/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt##g' ${i}_gene_calls.txt ; 
 done
 
-# Replace the name of the sample with "SampleName" in the file header.
-for i in `cat AMOR_2020_Good`; 
-do sed '0,/${i}/s//SampleName/' \
-${i}_gene_calls.txt > ${i}_gene_calls_new.txt; 
-done
-
 ```
