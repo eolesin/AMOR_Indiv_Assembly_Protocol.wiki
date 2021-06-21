@@ -20,3 +20,14 @@ for i in `cat AMOR_2020_Good`; do anvi-summarize \
 --report-aa-seqs-for-gene-calls; done
 
 ```
+# 3. Collect relevant output tables. 
+```
+# Gene coverages w. unique gene call number:
+/export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/10_GENE_TABLES/${sample}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_coverages.txt
+
+# Gene calls w. unique gene call number found at:
+/export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/10_GENE_TABLES/${sample}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt
+
+# header like so:
+gene_callers_id	contig	start	stop	direction	KEGG_Class	KEGG_Class (ACCESSION)	KOfam	KOfam (ACCESSION)	KEGG_ModuleKEGG_Module (ACCESSION)	Pfam	Pfam (ACCESSION)	dna_sequence	aa_sequence
+```
