@@ -31,3 +31,14 @@ for i in `cat AMOR_2020_Good`; do anvi-summarize \
 # header like so:
 gene_callers_id	contig	start	stop	direction	KEGG_Class	KEGG_Class (ACCESSION)	KOfam	KOfam (ACCESSION)	KEGG_ModuleKEGG_Module (ACCESSION)	Pfam	Pfam (ACCESSION)	dna_sequence	aa_sequence
 ```
+# 4. Edit the tables to include sample names as columns, and then to only consist of columns you want to process.
+```
+for i in `cat AMOR_2020_Good`; 
+do sed -i 's#/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt##g' ${i}_gene_calls.txt ; 
+done
+
+for i in `cat AMOR_2020_Good`; do awk '{print $0,$1,$6,$8,$9,$11}' \
+${i}_gene_calls.txt >> ${i}_gene_calls_short.txt;
+done
+
+```
