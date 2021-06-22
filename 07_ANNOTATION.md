@@ -5,7 +5,10 @@ for i in `cat AMOR_2020_Good`; do anvi-run-hmms -c 03_INDIV_ASSEMBLY/${i}/${i}.p
 
 ### Run CAT on contig sets to get taxonomic assignments of contigs
 ```
-CAT contigs -c 12ROV10-HD34A/12ROV10-HD34A.prefixed.fa -d /export/dahlefs/work/Databases/CAT_prepare_20210107/2021-01-07_CAT_database/ -t /export/dahlefs/work/Databases/CAT_prepare_20210107/2021-01-07_taxonomy/ -n 16 -o 12ROV10-HD34A_CATout
+for i in `cat AMOR_2020_Good`; 
+do nice CAT contigs -c ${i}/${i}.prefixed.fa -d ${DB_PATH} -t ${TAX_PATH} \
+-n 16 -o ${i}_CATout; 
+done
 ```
 ### Gene annotation (on kjempefuru)
 
