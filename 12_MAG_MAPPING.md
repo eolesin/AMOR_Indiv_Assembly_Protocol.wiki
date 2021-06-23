@@ -6,9 +6,8 @@ Mapping MAGS back to the read data
 cat dereplicated_genomes/*fa > NON-REDUNDANT-MAGS.fa
 
 # Runar did not have good deflines tisk tisk, which Anvio complains about. Argh!
-sed -i 's/-/_/g' NON-REDUNDANT-MAGS.fa
-sed -i 's/(/_/g' NON-REDUNDANT-MAGS.fa
-sed -i 's/)/_/g' NON-REDUNDANT-MAGS.fa
+# replacing dash, and parentheses with underscore.
+sed -i 's/-/_/g; s/(/_/g; s/)/_/g' NON_REDUNDANT_MAGS.fa 
 
 
 # Then we import the file to anvio to make it a contig.db
