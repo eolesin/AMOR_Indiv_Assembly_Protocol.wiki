@@ -76,3 +76,7 @@ for i in `cat AMOR_2020_Good`; do sed -i '1s/.*/SampleName gene_callers_id cover
 
 
 ```
+# 6. Merge the gene annotation and coverage info
+```
+paste all_gene.txt all_gene_coverages.txt > all_all.txt
+```
