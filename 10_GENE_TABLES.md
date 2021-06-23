@@ -53,4 +53,10 @@ do awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "N
 1' ${j}_short.txt > ${j}_full.txt; 
 done
 
+# Join all the tables into one large table
+awk '
+    FNR==1 && NR!=1 { while (/^<header>/) getline; }
+    1 {print}
+' *full.txt >all_genes.txt
+
 ```
