@@ -47,4 +47,7 @@ for i in `cat AMOR_2020_Good`;
 do sed '/'"${i}"'/{s//SampleName/;:p;n;bp}' ${i}_gene_calls.txt >> ${i}_short.txt; 
 done
 
+# Fill blank fields with "NaN"
+for j in `cat AMOR_2020_Good`; do awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "NaN" }; 1' ${j}_short.txt > ${j}_full.txt; done
+
 ```
