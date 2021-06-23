@@ -62,6 +62,17 @@ awk '
 ```
 # 5. Similar process for coverage files
 ```
+# put samplename as first column
 for i in `cat AMOR_2020_Good`; do awk '{print FILENAME (NF?" ":"") $0}' \
-${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_coverages.txt > $i_gene_coverage.txt ; done
+${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_coverages.txt > ${i}_gene_coveragenew.txt ; done
+
+# get rid of filepath
+for i in `cat AMOR_2020_Good`;  do sed -i 's#/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_coverages.txt##g' \
+${i}_gene_coveragenew.txt ;  done
+
+# replace the header with column names
+for i in `cat AMOR_2020_Good`; do sed -i '1s/.*/SampleName gene_callers_id coverage/'\
+ ${i}_coverage_short.txt; done
+
+
 ```
