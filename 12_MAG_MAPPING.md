@@ -33,3 +33,4 @@ for i in `cat AMOR_2019`; do bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
 --no-unal -S Bowtie/${i}-in-NRMAGS.sam; 
 done
 ```
+3. Covert .sam to .bam. Index with samtools and remove temp files.
