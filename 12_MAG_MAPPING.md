@@ -23,7 +23,10 @@ for i in `cat AMOR_only`; do bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
 -S Bowtie/${i}-in-NRMAGS.sam; 
 done
 
-# Haven't finished all of it yet. Just 2020 AMOR. Need 2019 and iron mats.
+for i in `cat Iron_mats_Good`; do bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
+-1 ${PATH_2020}${i}-cleanR1.fq -2 ${PATH_2020}${i}-cleanR2.fq --no-unal \
+-S Bowtie/${i}-in-NRMAGS.sam; 
+done
 
 for i in `cat AMOR_2019`; do bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
 -1 ${PATH_2019}${i}-QUALITY_PASSED_R1.fastq -2 ${PATH_2019}${i}-QUALITY_PASSED_R2.fastq \
