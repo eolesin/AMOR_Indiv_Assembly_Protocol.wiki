@@ -43,7 +43,8 @@ dRep dereplicate -p 60 -g $MAG_path/genome_paths -l 10000 \
 for f in *.fa; do mv -- "$f" "${f%.fa}.fna"; done
 
 gtdbtk classify_wf \
---genome_dir /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/08_DEREP_GENOMES/ALL_withRunar_drep_COMP70_ANI98/dereplicated_genomes/ --out_dir /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/2021-06-25_ALL_P70_ANI98_gtdbtk --cpus 25; 
+--genome_dir /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/08_DEREP_GENOMES/ALL_withRunar_drep_COMP70_ANI98/dereplicated_genomes/ \
+--out_dir /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/2021-06-25_ALL_P70_ANI98_gtdbtk --cpus 25; 
 echo "Process done" 
 
 ```
