@@ -35,7 +35,7 @@ grep "MAG_" genome_paths >> MAGS_for_derep
 ```
 cd DREP_MAGS     # this will be working directory, which is declared at the end of the dRep command
 dRep dereplicate -p 60 -g $MAG_path/genome_paths -l 10000 \
--comp 80 -con 10 -sa 0.98 --multiround_primary_clustering --run-tertiary_clustering .
+-comp 80 -con 10 -sa 0.98 --run-tertiary_clustering .
 ```
 
 # Taxonomically annotate the genomes
@@ -43,8 +43,8 @@ dRep dereplicate -p 60 -g $MAG_path/genome_paths -l 10000 \
 for f in *.fa; do mv -- "$f" "${f%.fa}.fna"; done
 
 gtdbtk classify_wf \
---genome_dir /cluster/projects/nn9836k/Metagenomics_AMOR_2020/09_MAGS/DREP_MAGS/COMP_70/dereplicated_genomes/ \
---out_dir /cluster/projects/nn9836k/Metagenomics_AMOR_2020/09_MAGS/DREP_MAGS/COMP_70/gtdbtk_out --cpus 20
+--genome_dir /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/08_DEREP_GENOMES/ALL_withRunar_drep_COMP70_ANI98/dereplicated_genomes/ --out_dir /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/2021-06-25_ALL_P70_ANI98_gtdbtk --cpus 25; 
+echo "Process done" 
 
 ```
 
