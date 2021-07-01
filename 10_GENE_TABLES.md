@@ -34,8 +34,11 @@ gene_callers_id	contig	start	stop	direction	KEGG_Class	KEGG_Class (ACCESSION)	KO
 # 4. Edit the tables to include sample names as columns, and then to only consist of columns you want to process.
 ```
 # add filename as a column
-for i in `cat AMOR_2020_Good`; do awk '{print FILENAME (NF?" ":"") $0}' \
-${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt > $i_gene_calls.txt ; done
+for i in `cat AMOR_2020_Good`; do  words=$(wc -l < ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt); 
+yes $i | head -n $words > $i_out.txt; 
+paste $i_out.txt ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt > $i_gene_calls.txt ; 
+done
+
 
 # get rid of the filepath info behind sample name.
 for i in `cat AMOR_2020_Good`; 
