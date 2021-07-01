@@ -35,8 +35,8 @@ gene_callers_id	contig	start	stop	direction	KEGG_Class	KEGG_Class (ACCESSION)	KO
 ```
 # add filename as a column
 for i in `cat AMOR_2020_Good`; do  words=$(wc -l < ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt); 
-yes $i | head -n $words > $i_out.txt; 
-paste $i_out.txt ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt > $i_gene_calls.txt ; 
+yes ${i} | head -n ${words} > ${i}_out.txt; 
+paste ${i}_out.txt ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt > ${i}_gene_calls.txt ; 
 done
 
 
