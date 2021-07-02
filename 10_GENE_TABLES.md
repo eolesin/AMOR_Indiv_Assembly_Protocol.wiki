@@ -33,27 +33,21 @@ gene_callers_id	contig	start	stop	direction	KEGG_Class	KEGG_Class (ACCESSION)	KO
 ```
 # 4. Edit the tables to include sample names as columns, and then to only consist of columns you want to process.
 ```
-# add filename as a column
+# add sample names as a column
 for i in `cat AMOR_2020_Good`; do  words=$(wc -l < ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt); 
 yes ${i} | head -n ${words} > ${i}_out.txt; 
 paste ${i}_out.txt ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt > ${i}_gene_calls.txt ; 
 done
 
-
-# get rid of the filepath info behind sample name.
-for i in `cat AMOR_2020_Good`; 
-do sed -i 's#/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt##g' ${i}_gene_calls.txt ; 
-done
-
-# replace the header with SampleName instead of the name of the individual sample
-for i in `cat AMOR_2020_Good`; 
-do sed '/'"${i}"'/{s//SampleName/;:p;n;bp}' ${i}_gene_calls.txt >> ${i}_short.txt; 
-done
-
-
-# Save header line in a separate text file called header.txt.
-# Delete headers on all gene_calls files.
+# Make a separate file that includes just the header as header.txt
+# Remove the header from all gene_calls.txt files.
 for i in `cat AMOR_2020_Good`; do tail -n +2 ${i}_gene_calls.txt > ${i}_gene_int.txt; done
+
+# Combine the gene tables vertically.
+cat *int.txt > all_genes.txt
+
+# Add on the header at top of concatenated file.
+cat header.txt all_genes.txt > all_geneshead.txt
 
 # Fill blank fields with "NaN"
 for j in `cat AMOR_2020_Good`; 
@@ -61,12 +55,18 @@ do awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "N
 1' ${j}_short.txt > ${j}_full.txt; 
 done
 
+############## Trash code #########################################################
+# replace the header with SampleName instead of the name of the individual sample
+for i in `cat AMOR_2020_Good`; 
+do sed '/'"${i}"'/{s//SampleName/;:p;n;bp}' ${i}_gene_calls.txt >> ${i}_short.txt; 
+done
+
 # Join all the tables into one large table
 awk '
     FNR==1 && NR!=1 { while (/^<header>/) getline; }
     1 {print}
 ' *full.txt >all_genes.txt
-
+#####################################################################
 ```
 # 5. Similar process for coverage files
 ```
