@@ -55,6 +55,10 @@ do awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "N
 1' ${j}_short.txt > ${j}_full.txt; 
 done
 
+# Collect total of coverages (column 12) for each sample (column 1)
+awk -F '\t' '{a[$1]+= $12} END{for (i in a) print i, a[i]}' squash_full.txt | sort -k 1,1 > coverage_totals.txt
+
+
 ############## Trash code #########################################################
 # replace the header with SampleName instead of the name of the individual sample
 for i in `cat AMOR_2020_Good`; 
