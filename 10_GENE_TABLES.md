@@ -30,6 +30,8 @@ for i in `cat AMOR_2020_Good`; do anvi-summarize \
 
 # header like so:
 gene_callers_id	contig	start	stop	direction	KEGG_Class	KEGG_Class (ACCESSION)	KOfam	KOfam (ACCESSION)	KEGG_ModuleKEGG_Module (ACCESSION)	Pfam	Pfam (ACCESSION)	dna_sequence	aa_sequence
+
+
 ```
 # 4. Edit the tables to include sample names as columns, and then to only consist of columns you want to process.
 ```
@@ -43,6 +45,13 @@ done
 # Remove the header from all gene_calls.txt files.
 for i in `cat AMOR_2020_Good`; do tail -n +2 ${i}_gene_calls.txt > ${i}_gene_int.txt; done
 
+# Fill in blank entries with "NaN"
+for j in `cat AMOR_2020_Good`;  do awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "NaN" }; \
+1' ${j}_gene_int.txt > ${j}_full2.txt; done
+
+# short version of header
+awk '{print $1, $2, $3, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16 }' header.txt > squash_header.txt
+
 # Combine the gene tables vertically.
 cat *int.txt > all_genes.txt
 
@@ -55,8 +64,19 @@ do awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "N
 1' ${j}_short.txt > ${j}_full.txt; 
 done
 
+# take headers off the tables.
+for i in `cat AMOR_2020_Good`; do tail -n +2 ${i}_full.txt > ${i}_forcat_full.txt; done
+
+# vertically combine the tables
+cat *_forcat_full.txt > all_full.txt
+
+# Integrate coverage info
+paste all_full.txt all_gene_coverages.txt > all_all.txt
+
 # Collect total of coverages (column 12) for each sample (column 1)
 awk -F '\t' '{a[$1]+= $12} END{for (i in a) print i, a[i]}' squash_full.txt | sort -k 1,1 > coverage_totals.txt
+
+
 
 
 ############## Trash code #########################################################
