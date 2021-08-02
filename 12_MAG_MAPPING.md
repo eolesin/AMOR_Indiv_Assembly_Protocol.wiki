@@ -2,6 +2,7 @@ Mapping MAGS back to the read data
 
 1. Import to anvio 
 ```
+# WITHIN THE 11_MAP_MAGS folder on kjempefuru
 # concatenate all the contigs from all the "winning" MAGS from dRep:
 cat dereplicated_genomes/*fa > NON-REDUNDANT-MAGS.fa
 
