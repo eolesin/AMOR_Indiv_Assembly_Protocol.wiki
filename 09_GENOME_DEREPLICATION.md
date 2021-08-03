@@ -2,6 +2,7 @@
 Do this to get the genomes out of anvio and into FASTA format.
 ```
 # Rename bins that pass community MAG standards as MAGs
+# Find report.txt files in /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/MAGS70_AMOR
 for i in `cat AMOR_2020_Good`; do  inew=${i//-/_}; # Anvi'o doesn't like dashes so we remove from names
 anvi-rename-bins -p ${MERGED_PATH}${i}-MERGED-PROFILE/PROFILE.db \
 -c ${CONTIG_PATH}${i}/${i}.prefixed.contigs.db --prefix s_${inew} \
