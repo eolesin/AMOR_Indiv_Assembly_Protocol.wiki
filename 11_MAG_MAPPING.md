@@ -42,12 +42,20 @@ for i in `cat sample_list_noNP`; do bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
 ```
 3. Covert .sam to .bam. Index with samtools and remove temp files.
 
-4. Emily and Achim put MAG names in Runar's bin FASTA contig headers.
+4. Emily and Achim put MAG names in Runar's bin FASTA contig headers. On SAGA.
 ```
-for sample in *.fa;     
-do      pref=$(basename "$sample" .fa);
-inew=${pref//./_}; inew2=${inew//-/_};   
-anvi-script-reformat-fasta ${sample}  --simplify-names --prefix _${inew2} \
--o Renamed_MAGs_Runar/${sample};     
-done
+#!/usr/bin/bash
+# every job must be accounted for
+#SBATCH --account=nn9836k
+
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem-per-cpu=5G
+# every job requires some specification of the memory (RAM) it needs
+# every job requires a runtime limit
+#SBATCH --time=48:00:00
+
+module load anvio/6.1-intel-2019b-Python-3.7.4
+
+for sample in *.fa;      do      pref=$(basename "$sample" .fa); inew=${pref//./_}; inew2=${inew//-/_};   anvi-script-reformat-fasta ${sample}  --simplify-names --prefix ${inew2} -o Renamed_MAGs_Runar/${sample};      done
 ```
