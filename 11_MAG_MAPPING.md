@@ -43,9 +43,11 @@ for i in `cat sample_list_noNP`; do bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
 3. Covert .sam to .bam. Index with samtools and remove temp files.
 
 4. Emily and Achim put MAG names in Runar's bin FASTA contig headers.
+```
 for sample in *.fa;     
 do      pref=$(basename "$sample" .fa);
 inew=${pref//./_}; inew2=${inew//-/_};   
 anvi-script-reformat-fasta ${sample}  --simplify-names --prefix _${inew2} \
 -o Renamed_MAGs_Runar/${sample};     
 done
+```
