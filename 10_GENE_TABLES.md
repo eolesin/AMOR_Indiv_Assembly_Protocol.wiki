@@ -45,15 +45,19 @@ done
 # Remove the header from all gene_calls.txt files.
 for i in `cat AMOR_2020_Good`; do tail -n +2 ${i}_gene_calls.txt > ${i}_gene_int.txt; done
 
+# Combine the gene tables vertically.
+cat *int.txt > all_genes.txt
+
 # Fill in blank entries with "NaN"
-for j in `cat AMOR_2020_Good`;  do awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "NaN" }; \
-1' ${j}_gene_int.txt > ${j}_full2.txt; done
+awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "NaN" } \
+1' all_genes.txt > all_full.txt
+
+# Combine coverage table with gene table.
 
 # short version of header
 awk '{print $1, $2, $3, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16 }' header.txt > squash_header.txt
 
-# Combine the gene tables vertically.
-cat *int.txt > all_genes.txt
+
 
 # Add on the header at top of concatenated file.
 cat header.txt all_genes.txt > all_geneshead.txt
