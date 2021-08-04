@@ -58,8 +58,7 @@ for i in `cat sample_list_noNP`; do bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
 module load anvio/6.1-intel-2019b-Python-3.7.4
 
 for sample in *.fa;      
-do      pref=$(basename "$sample" .fa); inew=${pref//./_}; inew2=${inew//-/_};  \
- anvi-script-reformat-fasta ${sample}  --simplify-names --prefix ${inew2} \
--o Renamed_MAGs_Runar/${sample};      
-done
+do      pref=$(basename "$sample" .fa); inew=${pref//./_}; inew2=${inew//-/_};  
+anvi-script-reformat-fasta ${sample}  --simplify-names --prefix s_${inew2} -o Renamed_MAGs_Runar/${sample};
+done                                                                   
 ```
