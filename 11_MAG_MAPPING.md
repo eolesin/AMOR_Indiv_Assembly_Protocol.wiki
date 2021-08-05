@@ -66,6 +66,8 @@ done
 
 6. Rerun the mapping using the new contig.db 
 ```
+# in /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/11_MAP_MAGS/ALL_withRunar_drep_COMP70_ANI98
+
 screen 
 
 PATH_2019="/export/dahlefs/work/Shotgun/Metagenomes_chimneys_2019/01_QC/"
