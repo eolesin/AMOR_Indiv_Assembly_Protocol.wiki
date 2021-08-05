@@ -76,7 +76,7 @@ PATH_Runar="/export/dahlefs/work/Runar_AMOR_metagenomes/"
 
 conda activate bowtie2 
 
-bowtie2-build --threads 40 NON-REDUNDANT-MAGs.fa NON-REDUNDANT-MAGS
+bowtie2-build --threads 40 NON-REDUNDANT-MAGS.fa NON-REDUNDANT-MAGS
 
 #This time I added a log file output for each sample so we can actually see how much of 
 # each sample maps to the MAGs without crawling through BAMs or something.
