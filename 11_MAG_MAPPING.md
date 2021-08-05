@@ -66,27 +66,31 @@ done
 
 6. Rerun the mapping using the new contig.db 
 ```
+screen 
+
 PATH_2019="/export/dahlefs/work/Shotgun/Metagenomes_chimneys_2019/01_QC/"
 PATH_2020="/export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/02_HUMAN_Decontam/"
 PATH_Runar="/export/dahlefs/work/Runar_AMOR_metagenomes/"
 
-for i in `cat AMOR_only`; do (bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
+conda activate bowtie2 
+
+for i in `cat AMOR_only`; do (bowtie2 --threads 40 -x NON-REDUNDANT-MAGs \
 -1 ${PATH_2020}${i}-cleanR1.fq -2 ${PATH_2020}${i}-cleanR2.fq --no-unal \
 -S Bowtie/${i}-in-NRMAGS.sam) 2>${i}.log; 
 done
 
-for i in `cat Iron_mats_Good`; do (bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
+for i in `cat Iron_mats_Good`; do (bowtie2 --threads 40 -x NON-REDUNDANT-MAGs \
 -1 ${PATH_2020}${i}-cleanR1.fq -2 ${PATH_2020}${i}-cleanR2.fq --no-unal \
 -S Bowtie/${i}-in-NRMAGS.sam) 2>${i}.log; 
 done
 
-for i in `cat AMOR_2019`; do (bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
+for i in `cat AMOR_2019`; do (bowtie2 --threads 40 -x NON-REDUNDANT-MAGs \
 -1 ${PATH_2019}${i}-QUALITY_PASSED_R1.fastq -2 ${PATH_2019}${i}-QUALITY_PASSED_R2.fastq \
 --no-unal -S Bowtie/${i}-in-NRMAGS.sam) 2>${i}.log; 
 done
 
 
-for i in `cat sample_list_noNP`; do (bowtie2 --threads 20 -x NON_REDUNDANT_MAGS \
+for i in `cat sample_list_noNP`; do (bowtie2 --threads 40 -x NON-REDUNDANT-MAGs \
 -1 ${PATH_Runar}${i}_S1_L001_R1_001.fastq -2 ${PATH_Runar}${i}_S1_L001_R2_001.fastq --no-unal \
 -S Bowtie/${i}-in-NRMAGS.sam) 2>${i}.log; done
 
