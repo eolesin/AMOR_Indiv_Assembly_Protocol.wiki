@@ -24,6 +24,15 @@ for i in `cat AMOR_2020_Good`; do CAT add_names -i ${i}_CATout.ORF2LCA.txt \
 -o ${i}_CAT_fullnames.txt -t ${TAX_PATH} --only_official; 
 done
 ```
+### Use BAT on the dereplicated genome set 
+```
+genomes="/export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/08_DEREP_GENOMES/ALL_withRunar_drep_COMP70_ANI98/dereplicated_genomes_AM"
+DB_PATH="/export/dahlefs/work/Databases/CAT_prepare_20210107/2021-01-07_CAT_database"
+TAX_PATH="/export/dahlefs/work/Databases/CAT_prepare_20210107/2021-01-07_taxonomy"
+```
+
+# This command runs BAT on the MAGs.
+CAT bins -b ${genomes} -d $DB_PATH -t $TAX_PATH --bin_suffix .fa
 ### Gene annotation (on kjempefuru)
 
 ```
