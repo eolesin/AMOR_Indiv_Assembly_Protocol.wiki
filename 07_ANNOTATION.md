@@ -13,12 +13,13 @@ do nice CAT contigs -c ${i}/${i}.prefixed.fa -d ${DB_PATH} \
 -t ${TAX_PATH} -n 16 -o ${i}_CATout --top 11 --I_know_what_Im_doing; 
 done
 ```
-# TO DO STILL:
+### Add verbose names to the CAT output files
 ```
 # get the verbose names of assignments
 # CAT taxonomy add names
 TAX_PATH="/export/dahlefs/work/Databases/CAT_prepare_20210107/2021-01-07_taxonomy"
-for i in `cat AMOR_2020_Good`; CAT add_names -i ${i}_CATout.ORF2LCA.txt -o ${i}_CAT_fullnames.txt -t ${TAX_PATH}; done
+for i in `cat AMOR_2020_Good`; do CAT add_names -i ${i}_CATout.ORF2LCA.txt -o ${i}_CAT_fullnames.txt -t ${TAX_PATH} --only_official; 
+done
 ```
 ### Gene annotation (on kjempefuru)
 
