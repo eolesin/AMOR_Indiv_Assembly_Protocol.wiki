@@ -1,6 +1,8 @@
 ### Run HMMs on for single-copy core genes for each sample contig set.
 ```
-for i in `cat AMOR_2020_Good`; do anvi-run-hmms -c 03_INDIV_ASSEMBLY/${i}/${i}.prefixed.contigs.db -T 50; done
+for i in `cat AMOR_2020_Good`; do anvi-run-hmms -c \
+03_INDIV_ASSEMBLY/${i}/${i}.prefixed.contigs.db -T 50; 
+done
 ```
 
 ### Run CAT on contig sets to get taxonomic assignments of contigs
@@ -18,7 +20,8 @@ done
 # get the verbose names of assignments
 # CAT taxonomy add names
 TAX_PATH="/export/dahlefs/work/Databases/CAT_prepare_20210107/2021-01-07_taxonomy"
-for i in `cat AMOR_2020_Good`; do CAT add_names -i ${i}_CATout.ORF2LCA.txt -o ${i}_CAT_fullnames.txt -t ${TAX_PATH} --only_official; 
+for i in `cat AMOR_2020_Good`; do CAT add_names -i ${i}_CATout.ORF2LCA.txt \
+-o ${i}_CAT_fullnames.txt -t ${TAX_PATH} --only_official; 
 done
 ```
 ### Gene annotation (on kjempefuru)
