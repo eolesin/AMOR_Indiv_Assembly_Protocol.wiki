@@ -35,6 +35,37 @@ gene_callers_id	contig	start	stop	direction	KEGG_Class	KEGG_Class (ACCESSION)	KO
 ```
 # 4. Edit the tables to include sample names as columns, and then to only consist of columns you want to process.
 ```
+# fill in blanks with "NaN". This will hopefully prevent sliding around of columns later.
+for i in `cat AMOR_2020_Good`;
+awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "NaN" }1' ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt > ${i}_full.txt;
+done
+
+# Make a separate file that includes just the header as header.txt
+# Remove the header from all gene_calls.txt files.
+for i in `cat AMOR_2020_Good`; do tail -n +2 ${i}_full.txt > ${i}_gene_int.txt; done
+
+# Concat all the gene tables
+cat *_gene_int.txt > all_gene_int.txt
+
+# Keep just the columns that are useful to us right now. Doesn't include AA or NA seqs.
+awk 'BEGIN { FS = OFS = "\t" } {print $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13}' all_gene_int.txt > all_gene_int_squash.txt
+
+# Remove the header from coverage file.
+tail -n +2 all_genes_coverages.new.txt > all_genes_coverages.nohead.txt
+
+# Combine gene_int.txt, and coverage files.
+paste all_genes_coverages.nohead.txt all_gene_int_squash.txt > all_all.txt
+
+# Handle the header
+awk 'BEGIN { FS = OFS = "\t" } {print $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13}' header.txt > squash_header.txt
+paste cov_header.txt squash_header.txt > final_header.txt
+
+# Add the final header back on.
+cat final_header.txt all_all.txt > all_final.txt
+
+```
+#####################################################################################################################
+TRASH CODE!!!!!!!!!
 # add sample names as a column
 for i in `cat AMOR_2020_Good`; do  words=$(wc -l < ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt); 
 yes ${i} | head -n ${words} > ${i}_out.txt; 
@@ -82,8 +113,7 @@ awk -F '\t' '{a[$1]+= $12} END{for (i in a) print i, a[i]}' squash_full.txt | so
 
 
 
-
-############## Trash code #########################################################
+# More trash
 # replace the header with SampleName instead of the name of the individual sample
 for i in `cat AMOR_2020_Good`; 
 do sed '/'"${i}"'/{s//SampleName/;:p;n;bp}' ${i}_gene_calls.txt >> ${i}_short.txt; 
@@ -95,9 +125,8 @@ awk '
     1 {print}
 ' *full.txt >all_genes.txt
 #####################################################################
-```
 # 5. Similar process for coverage files
-```
+
 # put samplename as first column
 for i in `cat AMOR_2020_Good`; do awk '{print FILENAME (NF?" ":"") $0}' \
 ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_coverages.txt > ${i}_gene_coveragenew.txt ; done
@@ -110,9 +139,6 @@ ${i}_gene_coveragenew.txt ;  done
 for i in `cat AMOR_2020_Good`; do sed -i '1s/.*/SampleName gene_callers_id coverage/'\
  ${i}_coverage_short.txt; done
 
-
-```
 # 6. Merge the gene annotation and coverage info
-```
 paste all_gene.txt all_gene_coverages.txt > all_all.txt
 ```
