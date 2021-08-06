@@ -64,6 +64,10 @@ paste cov_header.txt squash_header.txt > final_header.txt
 cat final_header.txt all_all.txt > all_final.txt
 
 ```
+### Trash bin
+I tried many different things to get this table into a format that didn't 
+mess around with the column structure. I learned a lot about formatting...
+```
 #####################################################################################################################
 TRASH CODE!!!!!!!!!
 # add sample names as a column
