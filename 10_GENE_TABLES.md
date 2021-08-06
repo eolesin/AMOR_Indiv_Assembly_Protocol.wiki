@@ -33,7 +33,7 @@ gene_callers_id	contig	start	stop	direction	KEGG_Class	KEGG_Class (ACCESSION)	KO
 
 
 ```
-# 4. Edit the tables to include sample names as columns, and then to only consist of columns you want to process.
+# 4. Edit and combine the tables to only consist of columns you want to process.
 ```
 # fill in blanks with "NaN". This will hopefully prevent sliding around of columns later.
 for i in `cat AMOR_2020_Good`;
