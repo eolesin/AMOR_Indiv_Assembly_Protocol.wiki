@@ -77,6 +77,20 @@ paste cov_header.txt squash_header.txt > final_header.txt
 # Add the final header back on.
 cat final_header.txt everything_nohead.txt > all_final.txt
 
+# Add unique identifier at the front of each line.
+awk 'BEGIN { FS = OFS = "\t" } {
+if(NR==1)
+{
+print "UNIQID", $s;
+}
+else
+{
+print "UNIQ"NR, $s;
+}}' all_final.txt > all_final_w_ID.txt
+
+# Print the totals of coverages from each sample
+tail all_final.txt -n+2 | awk -F '\t' '{a[$1]+= $3} END{for (i in a) print i, a[i]}' > cov_totals_per_sample
+
 ```
 ### Trash bin
 I tried many different things to get this table into a format that didn't 
