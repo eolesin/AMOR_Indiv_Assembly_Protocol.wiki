@@ -1,4 +1,6 @@
 Mapping MAGS back to the read data
+Pulling most commands from the Anvio docs for the TARA oceans dataset analysis: 
+https://merenlab.org/data/tara-oceans-mags/
 
 1. Import to anvio 
 ```
