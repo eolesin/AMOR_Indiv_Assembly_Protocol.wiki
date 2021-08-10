@@ -89,7 +89,21 @@ print "UNIQ"NR, $s;
 }}' all_final.txt > all_final_w_ID.txt
 
 # Print the totals of coverages from each sample
-tail all_final.txt -n+2 | awk -F '\t' '{a[$1]+= $3} END{for (i in a) print i, a[i]}' > cov_totals_per_sample
+tail all_final.txt -n+2 | awk -F '\t' '{a[$1]+= $3} END{for (i in a) print i, a[i]}' > coverage_totals.txt
+
+# Make a file that will become a new column containing the total coverage per sample in each line of the 
+# main gene info file. Håkon helped figure this out.
+cut -f2 all_final_w_ID.txt > outtest.txt
+while read a b; do sed "s/$a/$b/" outtest.txt > outnew.tmp; echo $a; mv outnew.tmp outtest.txt; done < coverage_totals.txt
+sed 's/SampleName/coverage_total/g' outtest.txt > outtest2.txt
+
+
+# from there we can paste this into the main file.
+
+paste all_final_w_ID.txt outtest2.txt > final_w_totals.txt
+cut -f1,2, 
+awk -F '\t' '(NR>1) {$10 = ($3/$9); print}' final_for_R.txt > final_for_R2.txt
+
 
 ```
 ### Trash bin
