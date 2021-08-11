@@ -106,6 +106,10 @@ awk -F '\t' '(NR>1) {$10 = ($3/$9); print}' final_for_R.txt > final_for_R2.txt
 
 
 ```
+Edit the table to exclude unknowns and evaluate a decent cutoff for % abundance to include 
+```
+awk '{if ($5 !="NaN" || $6 !="NaN" || $7 !="NaN" || $8 !="NaN") print $0}' final_for_R2_sorted.txt > for_R_justknown.txt
+```
 ### Trash bin
 I tried many different things to get this table into a format that didn't 
 mess around with the column structure. I learned a lot about formatting...
