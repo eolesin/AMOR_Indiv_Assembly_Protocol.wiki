@@ -106,6 +106,10 @@ for i in `cat sample_list_noNP`; do (bowtie2 --threads 40 -x NON-REDUNDANT-MAGS 
 Convert sam to bam and do sorting and indexing
 ```
 for i in `cat all_samples_all_projects`
-do samtools view -F 4 -bS Bowtie/${i}-in-NRMAGS.sam > ${i}-in-NRMAGS-RAW.bam
+do samtools view -F 4 -bS Bowtie/${i}-in-NRMAGS.sam > ${i}-in-NRMAGS-RAW.bam;
+samtools sort Bowtie/${i}-in-NRMAGS-RAW.bam -o ${i}-in-NRMAGS.bam
+samtools index Bowtie/${i}-in-NRMAGS.bam;
 done
+
+
 ```
