@@ -113,3 +113,15 @@ done
 
 
 ```
+Perform the profiling in Anvio. Merge the profiles
+
+```
+for i in `cat all_samples_all_projects`; do anvi-profile -c NON-REDUNDANT-MAGS.db \
+-i Bowtie/${i}-in-NRMAGS.bam --skip-SNV-profiling --num-threads 20 -o ${i}-in-NRMAGS; 
+done  
+
+# merge resulting profiles into a single anvi'o merged profile
+anvi-merge *-in-NRMAGS/PROFILE.db \
+           -c NON-REDUNDANT-MAGS.db \
+           -o NON-REDUNDANT-MAGS-MERGED
+```
