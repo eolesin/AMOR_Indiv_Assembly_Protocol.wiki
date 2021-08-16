@@ -47,6 +47,64 @@ xargs rm < ../removed_bins_Runar.txt
 * Make contigs.db from the fasta 
     conda activate anvio-dev
     anvi-gen-contigs-database -f NON-REDUNDANT-MAGS.fa -o NON-REDUNDANT-MAGs-CONTIGS.db -T 30
+
+05. aug. 2021
+-------------
+* anvi-gen contigs ran:
+Contigs with at least one gene call ..........: 522929 of 523015 (100.0%)
+Contigs database .............................: A new database, NON-REDUNDANT-MAGs-CONTIGS.db, has been created.
+Number of contigs ............................: 523,015
+Number of splits .............................: 568,494
+Total number of nucleotides ..................: 4,912,733,430
+Gene calling step skipped ....................: False
+Splits broke genes (non-mindful mode) ........: False
+Desired split length (what the user wanted) ..: 20,000
+Average split length (what anvi'o gave back) .: 22,549
+
+ 
+
+* Check how the split names look:
+for split_name in `sqlite3 /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/08_DEREP_GENOMES/ALL_withRunar_drep_COMP70_ANI98/NON-REDUNDANT-MAGs-CONTIGS.db 'select split from splits_basic_info'`; do echo -e "$split_name"; done > splitnames.txt
+
+ 
+
+Save bin information in tab table:
+for split_name in `sqlite3 /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/08_DEREP_GENOMES/ALL_withRunar_drep_COMP70_ANI98/NON-REDUNDANT-MAGs-CONTIGS.db 'select split from splits_basic_info'`
+do
+The table has to look like this:
+
+ 
+
+s_GS19_ROV14_BS02_Bin_00113_contig_001242_split_00001    s_GS19_ROV14_BS02_Bin_00113
+s_10_17ROV19_HD25_MAG_00093_contig_000921_split_00001    s_10_17ROV19_HD25_MAG_00093
+s_CGB10_2_bin_39_000000000043_split_00001    s_CGB10_2_bin_39
+s_CH2_B1_bin_57_000000000272_split_00001    s_CH2_B1_bin_57
+s_10ROV5WB_metabat_100_000000000014_split_00001    s_10ROV5WB_metabat_100
+s_CGB_Flange_2011_3_36_000000000132_split_00001    s_CGB_Flange_2011_3_36
+s_CGB9_3_Binning1_14_000000000005_split_00001    s_CGB9_3_Binning1_14
+
+ 
+
+→ Our samples: The  first 6 fields, but it varies for Runars samples. 
+→ All our samples contain 'contig' so I could do: if split name contains 'contig' , take splitname minus the last 4 fiels, if it doesnt, take split names without the last 3 fields
+
+ 
+
+for split_name in `sqlite3 /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/11_MAP_MAGS/ALL_withRunar_drep_COMP70_ANI98/NON-REDUNDANT-MAGS.db 'select split from splits_basic_info'`
+do
+    if  [[ $split_name == *"contig"* ]]
+    then
+        MAG=`echo $split_name | rev | cut -d '_' -f5- | rev`
+    else
+        MAG=`echo $split_name | rev | cut -d '_' -f4- | rev`
+    fi
+    echo -e "$split_name\t$MAG" >> NON-REDUNDANT-MAGs-COLLECTION.txt
+done 
+
+ 
+
+
+→ square brackets dont get copied from Zim apparently!!
 ```
 2. Map reads back 
 ```
