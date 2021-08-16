@@ -91,6 +91,13 @@ print "UNIQ"NR, $s;
 # Print the totals of coverages from each sample
 tail all_final.txt -n+2 | awk -F '\t' '{a[$1]+= $3} END{for (i in a) print i, a[i]}' > coverage_totals.txt
 
+
+# Make a table that just represents knowns
+
+awk -v OFS="\t" '$1=$1' coverage_totals_justknown.txt > coverage_totals_justknown2.txt # replace annoying space separators with tabs.
+sort coverage_totals_justknown.txt | join  - coverage_totals.txt | uniq > cov_all_test # sort and join with totals table.
+
+
 # Make a file that will become a new column containing the total coverage per sample in each line of the 
 # main gene info file. Håkon helped figure this out.
 cut -f2 all_final_w_ID.txt > outtest.txt
@@ -103,6 +110,9 @@ sed 's/SampleName/coverage_total/g' outtest.txt > outtest2.txt
 paste all_final_w_ID.txt outtest2.txt > final_w_totals.txt
 cut -f1,2, 
 awk -F '\t' '(NR>1) {$10 = ($3/$9); print}' final_for_R.txt > final_for_R2.txt
+
+
+
 
 
 ```
@@ -178,7 +188,6 @@ paste all_full.txt all_gene_coverages.txt > all_all.txt
 
 # Collect total of coverages (column 12) for each sample (column 1)
 awk -F '\t' '{a[$1]+= $12} END{for (i in a) print i, a[i]}' squash_full.txt | sort -k 1,1 > coverage_totals.txt
-
 
 
 # More trash
