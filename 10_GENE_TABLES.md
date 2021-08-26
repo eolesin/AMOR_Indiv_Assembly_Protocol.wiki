@@ -121,101 +121,50 @@ Edit the table to exclude unknowns and evaluate a decent cutoff for % abundance 
 awk '{if ($5 !="NaN" || $6 !="NaN" || $7 !="NaN" || $8 !="NaN") print $0}' \
  final_for_R2_sorted.txt > for_R_justknown.txt
 ```
-### Trash bin
-I tried many different things to get this table into a format that didn't 
-mess around with the column structure. I learned a lot about formatting...
-```
-#####################################################################################################################
-TRASH CODE!!!!!!!!!
+### Remade for Interproscan
 
-# Keep just the columns that are useful to us right now. Doesn't include AA or NA seqs.
 # Remove the header from all gene_calls.txt files.
-for i in `cat AMOR_2020_Good`; do tail -n +2 /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/10_GENE_TABLES/${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_coverages.txt > ${i}_gene_coveragenew.txt; 
+for i in `cat AMOR_2020_Good`; do tail -n +2 ${i}_full.txt > ${i}_gene_int.txt; done
 
-
-
-awk 'BEGIN { FS = OFS = "\t" } {print $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13}' all_gene_int.txt > all_gene_int_squash.txt; 
-
-# Remove the header from coverage files.
-for i in `cat AMOR_w_IronMats_Good`; do tail -n +2 /export/dahlefs/work/Metagenomes_chimneys_2020_workfolder/10_GENE_TABLES/${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_coverages.txt > ${i}_gene_coveragenew.txt; done
-
-
-# Combine gene_int.txt, and coverage files.
-paste all_genes_coverages.nohead.txt all_gene_int_squash.txt > all_all.txt
-
-
-# add sample names as a column
-for i in `cat AMOR_2020_Good`; do  words=$(wc -l < ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt); 
-yes ${i} | head -n ${words} > ${i}_out.txt; 
-paste ${i}_out.txt ${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt > ${i}_gene_calls.txt ; 
+# print just the bits we need
+for i in `cat AMOR_2020_Good`;  
+do  awk 'BEGIN { FS = OFS = "\t" } \
+{print $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $15}'\
+  ${i}_gene_int.txt > ${i}_gene_int_squash.txt;   
+paste ${i}_gene_covint.txt ${i}_gene_int_squash.txt > ${i}_everything.txt;  
 done
 
-# Make a separate file that includes just the header as header.txt
-# Remove the header from all gene_calls.txt files.
-for i in `cat AMOR_2020_Good`; do tail -n +2 ${i}_gene_calls.txt > ${i}_gene_int.txt; done
+#Concatenate gene table files together
+cat *_everything.txt > everything_nohead.txt
 
-# Combine the gene tables vertically.
-cat *int.txt > all_genes.txt
+# Remove last line, which curiously has no entry
+sed -i '$ d' everything_nohead.txt 
 
-# Fill in blank entries with "NaN"
-awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "NaN" } \
-1' all_genes.txt > all_full.txt
+# Keep only names in header that still exist in table
+awk 'BEGIN { FS = OFS = "\t" } \
+{print $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $15}' \
+ header.txt > squash_header.txt
 
-# Combine coverage table with gene table.
+# make final header
+paste cov_header.txt squash_header.txt > final_header.txt
 
-# short version of header
-awk '{print $1, $2, $3, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16 }' header.txt > squash_header.txt
+# put header on file
+cat final_header.txt everything_nohead.txt > all_final.txt
 
+# Create unique ID for each entry
+ 1086  awk 'BEGIN { FS = OFS = "\t" } {
+if(NR==1)
+{
+print "UNIQID", $s;
+}
+else
+{
+print "UNIQ"NR, $s;
+}}' all_final.txt > all_final_w_ID.txt
 
+# Get rid of lines that have no amino acid sequence
+awk '{if ($18 !="NaN") print $0}'  all_final_w_ID.txt > Has_AA.txt
 
-# Add on the header at top of concatenated file.
-cat header.txt all_genes.txt > all_geneshead.txt
-
-# Fill blank fields with "NaN"
-for j in `cat AMOR_2020_Good`; 
-do awk 'BEGIN { FS = OFS = "\t" } { for(i=1; i<=NF; i++) if($i ~ /^ *$/) $i = "NaN" }; \
-1' ${j}_short.txt > ${j}_full.txt; 
-done
-
-# take headers off the tables.
-for i in `cat AMOR_2020_Good`; do tail -n +2 ${i}_full.txt > ${i}_forcat_full.txt; done
-
-# vertically combine the tables
-cat *_forcat_full.txt > all_full.txt
-
-# Integrate coverage info
-paste all_full.txt all_gene_coverages.txt > all_all.txt
-
-# Collect total of coverages (column 12) for each sample (column 1)
-awk -F '\t' '{a[$1]+= $12} END{for (i in a) print i, a[i]}' squash_full.txt | sort -k 1,1 > coverage_totals.txt
-
-
-# More trash
-# replace the header with SampleName instead of the name of the individual sample
-for i in `cat AMOR_2020_Good`; 
-do sed '/'"${i}"'/{s//SampleName/;:p;n;bp}' ${i}_gene_calls.txt >> ${i}_short.txt; 
-done
-
-# Join all the tables into one large table
-awk '
-    FNR==1 && NR!=1 { while (/^<header>/) getline; }
-    1 {print}
-' *full.txt >all_genes.txt
-#####################################################################
-# 5. Similar process for coverage files
-
-# put samplename as first column
-for i in `cat AMOR_2020_Good`; do awk '{print FILENAME (NF?" ":"") $0}' \
-${i}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_coverages.txt > ${i}_gene_coveragenew.txt ; done
-
-# get rid of filepath
-for i in `cat AMOR_2020_Good`;  do sed -i 's#/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_coverages.txt##g' \
-${i}_gene_coveragenew.txt ;  done
-
-# replace the header with column names
-for i in `cat AMOR_2020_Good`; do sed -i '1s/.*/SampleName gene_callers_id coverage/'\
- ${i}_coverage_short.txt; done
-
-# 6. Merge the gene annotation and coverage info
-paste all_gene.txt all_gene_coverages.txt > all_all.txt
+# Check how many entries you have.
+wc -l Has_AA.txt 
 ```
