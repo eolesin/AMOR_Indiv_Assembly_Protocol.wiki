@@ -121,7 +121,7 @@ Edit the table to exclude unknowns and evaluate a decent cutoff for % abundance 
 awk '{if ($5 !="NaN" || $6 !="NaN" || $7 !="NaN" || $8 !="NaN") print $0}' \
  final_for_R2_sorted.txt > for_R_justknown.txt
 ```
-### Remade for Interproscan
+# 5. Remade for Interproscan, 26.08.2021
 ```
 # Remove the header from all gene_calls.txt files.
 for i in `cat AMOR_2020_Good`; do tail -n +2 ${i}_full.txt > ${i}_gene_int.txt; done
