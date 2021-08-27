@@ -183,4 +183,24 @@ tail -n +2 just_AA.txt > just_AAcids.txt
 # Make it a FASTA!
 awk '{print ">"$1"\n"$2}' just_AAcids.txt > aaseqs.fa
 
+
+# Split the records into smaller bits to process in USEARCH
+split -l 10000000 aaseqs.fa splitRecords_
+
+# Perform amino acid sequence dereplication. 
+# Won't end up using this I don't think. Dereplication only brings it down to 11 million genes.
+for i in `cat allsplitRecords`; 
+do usearch -fastx_uniques ${i} -fastaout ${i}uniques.fasta \
+-sizeout -tabbedout ${i}_labs.tsv; 
+done
+
+# Split the fasta file for input to interproscan
+split -l 100000 aaseqs.fa splitRecords_
+
+ls splitRecords* > allsplitRecords
+
+for i in `cat allsplitRecords`; 
+do mkdir Interproscan/${i};
+interproscan.sh -pa -i ${i} -d Interproscan/${i} --cpu 20;
+done
 ```
