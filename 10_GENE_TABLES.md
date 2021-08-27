@@ -172,7 +172,7 @@ wc -l Has_AA.txt
 #  Convert gene table to fasta file for interproscan
 ```
 # Keep only entries that have an amino acid sequence
-awk '{if ($18 !="NaN") print $0}'  all_final_w_ID.txt > Has_AA.txt
+awk '{if ($18 !="NaN" || $18 !="") print $0}'  all_final_w_ID.txt > Has_AA.txt
 
 # Get rid of everything but the uniqueID and sequence
 awk 'BEGIN { FS = OFS = "\t" } {print $1, $18}' Has_AA.txt > just_AA.txt
