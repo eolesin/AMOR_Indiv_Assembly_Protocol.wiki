@@ -16,4 +16,7 @@ awk -F '\t' '{if ($2 !="no taxid assigned") print $0}' \
 # Count the number of fields per each line in the file. 
 # this should be 12, otherwise it is a failed database hit.
 awk -F '\t' '{a[NF]++}END{for(k in a)print k,a[k]}' ALL_CAT_contigfullnames_forR.txt
+
+# Clean up the taxonomy to exclude the scores
+awk 'BEGIN{FS=OFS="\t"} {sub(/:.*/,"",$12)} 1' 6.txt > 7.txt
 ```
