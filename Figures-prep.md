@@ -1,7 +1,10 @@
 # Taxonomy from CAT needs to consist of only contigs that were assignable.
 ```
 # Remove headers from each of the individual sample files
-for i in `cat AMOR_2020_Good`;  do tail -n +2 ${i}_CAT_.contig2classification.fullnames.txt > ${i}_CAT_.contig2classification.fullnamesnew.txt;  done
+for i in `cat AMOR_2020_Good`;  
+do tail -n +2 ${i}_CAT_.contig2classification.fullnames.txt > \
+${i}_CAT_.contig2classification.fullnamesnew.txt;  
+done
 
 # concatenate the CAT result files for all samples.
 cat *_CAT_.contig2classification.fullnamesnew.txt > ALL_CAT_fullnames.txt
