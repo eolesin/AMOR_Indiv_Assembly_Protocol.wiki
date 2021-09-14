@@ -203,4 +203,13 @@ for i in `cat allsplitRecords`;
 do mkdir Interproscan/${i};
 interproscan.sh -pa -i ${i} -d Interproscan/${i} --cpu 20;
 done
+
+# Later I stopped this analysis because it only finished a small part of the job
+# within a couple of weeks. Then restarted started from splitRecords_br with:
+
+for i in `cat almostsplitRecords`; 
+do interproscan.sh -i ${i} \
+-appl CDD-3.18,Hamap-2020_05,PANTHER-15.0,Pfam-33.1,PIRSF-3.10,TIGRFAM-15.0,SFLD-4,SMART-7.1\
+ -d Interproscan/${i} --cpu 20; 
+done
 ```
