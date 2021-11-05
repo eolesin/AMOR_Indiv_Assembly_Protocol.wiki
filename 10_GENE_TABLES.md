@@ -213,3 +213,39 @@ do interproscan.sh -i ${i} \
  -d Interproscan/${i} --cpu 20; 
 done
 ```
+
+Start over from the output files to construct FASTA files with informative headers.
+```
+for j in `cat AMOR_2020_Good`; 
+do 
+awk -F '\t' -v var=$j '
+NR==1 {
+    for (i=1; i<=NF; i++) {
+        f[$i] = i
+    }
+}
+{if (NR!=1 && $(f["Pfam (ACCESSION)"])=="" && $(f["KOfam (ACCESSION)"])=="") 
+	{
+	print ">||Sample="var"||GeneNo="$1"||contigNo="$2"||Pfam=NaN||KO=NaN" "\n" $(f["aa_sequence"])
+	}
+else if (NR!=1 && $(f["Pfam (ACCESSION)"])!="" && $(f["KOfam (ACCESSION)"])=="")  
+	{
+	print ">||Sample="var"||GeneNo="$1"||contigNo="$2"||Pfam="$(f["Pfam (ACCESSION)"])"||KO=NaN" "\n" $(f["aa_sequence"])
+	}
+else if (NR!=1 && $(f["Pfam (ACCESSION)"])=="" && $(f["KOfam (ACCESSION)"])!="") 
+	{
+	print ">||Sample="var"||GeneNo="$1"||contigNo="$2"||Pfam=NaN||KO="$(f["KOfam (ACCESSION)"]) "\n" $(f["aa_sequence"])
+	}
+else if (NR!=1 && $(f["Pfam (ACCESSION)"])!="" && $(f["KOfam (ACCESSION)"])!="") 
+	{
+	print ">||Sample="var"||GeneNo="$1"||contigNo="$2"||Pfam="$(f["Pfam (ACCESSION)"])"||KO="$(f["KOfam (ACCESSION)"]) "\n" $(f["aa_sequence"])
+	}
+else
+	{
+	next
+	}
+	}
+
+' ${j}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt;
+done >> aa_seqs_annotated.fa
+```
