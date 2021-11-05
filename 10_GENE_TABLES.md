@@ -248,4 +248,11 @@ else
 
 ' ${j}/bin_by_bin/ALL_CONTIGS/ALL_CONTIGS-gene_calls.txt;
 done >> aa_seqs_annotated.fa
+
+# You might need to construct files with just a particular Pfam or KO.
+# grep for the Pfam of choice
+grep -A 1 "PF03415" dna_seqs_annotated.fa >> PF03415.fa
+
+# Get rid of weird inbetween lines resulting from grep
+sed '/--/d' PF03415.fa >> PF03415new.fa
 ```
