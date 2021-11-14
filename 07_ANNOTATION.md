@@ -61,3 +61,8 @@ done
 # Estimate metabolism 
 
 ```
+# Track down info about where contigs binned to if you have a gene of interest on a contig.
+
+cd 2021-08-26_ALL_P70_ANI98_gtdbtk/
+grep "s_12ROV10_HD34C_MAG_00026" gtdbtk.bac120.summary.tsv 
+```
