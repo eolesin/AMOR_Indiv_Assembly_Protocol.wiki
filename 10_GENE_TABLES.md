@@ -256,7 +256,7 @@ grep -A 1 "PF03415" dna_seqs_annotated.fa >> PF03415.fa
 # Get rid of weird inbetween lines resulting from grep
 sed '/--/d' PF03415.fa >> PF03415new.fa
 ```
-#6. Output coverages of the contigs, not the genes now.
+# 6. Output coverages of the contigs, not the genes now.
 This will produce different(ish) information about the data than the gene coverages do.
 ```
 for i in `cat AMOR_2020_Good`; do anvi-summarize \
