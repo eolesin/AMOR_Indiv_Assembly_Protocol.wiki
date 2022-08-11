@@ -15,7 +15,7 @@ Welcome to the AMOR_Indiv_Assembly_Protocol wiki!
 * Read mapping to contigs (bowtie2)
 * Gene detection/annotation within contigs and counting (Prodigal, anvio scripts)
 * Metagenome-assembled genome binning, completeness/contamination checking (multiple algorithms + dasTool, checkM)
-* Dereplication of genomes (drep)
+* Dereplication of genomes (dRep)
 * Read mapping to non-redundant MAGs (bowtie2)
 
 
