@@ -6,7 +6,7 @@ Welcome to the AMOR_Indiv_Assembly_Protocol wiki!
 ## Supporting Figures
 
 ![](https://github.com/eolesin/AMOR_Indiv_Assembly_Protocol/blob/main/PCA_logratio.png)
-Supp. Figure 1. PCA of 16s rRNA reads. Components are counts from all individiual NTUs per sample in this plot. Data was additive logratio transformed before principle component analysis was performed.
+Supp. Figure 1. PCA of 16s rRNA reads extracted from metagenomes of chimney and biosyringe samples. Data source is the same table used for sample percent composition figure on the poster. Components are counts from all individiual NTUs per sample in this plot. Data was additive logratio transformed before principle component analysis was performed.
 
 ![](https://github.com/eolesin/AMOR_Indiv_Assembly_Protocol/blob/3f84331bf6ea2fda44fe8c0da5c50bbd96bbf01f/FuncGrp16S_LogRatio.png)
 Supp. Figure 2. Additive logratios of 16S rRNA reads collapsed by functional group of NTUs as predicted by taxonomic assignment. This visualization demonstrates beta diversity of functional groups between samples regardless of the presence of other taxa in the sample due to compositional nature of sequence data.
