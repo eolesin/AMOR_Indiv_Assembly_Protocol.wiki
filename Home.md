@@ -8,7 +8,7 @@ Welcome to the AMOR_Indiv_Assembly_Protocol wiki!
 
 1. **Sampling** was accomplished over the course of numerous research expeditions to the Arctic Mid-Ocean Ridge between 2007-2019.
 2. **DNA extraction** was performed using the [DNEasy Powersoil DNA extraction and isolation kit](http://www.stresblackfungi.org/images/Protocols/qiagen_dneasypowersoil_pro.pdf). 
-3. Bioinformatic analysis consisted of the following steps, details of which can be found to the right side bar of this wiki:
+3. **Bioinformatic analysis** consisted of the following steps, details of which can be found to the right side bar of this wiki:
 * QC analysis and filtration
 * 16s rRNA read detection, extraction, taxonomic affiliation and counting (using PhyloFlash)
 * Metagenome contiguous sequence assembly (Megahit)
