@@ -4,7 +4,7 @@ Welcome to the AMOR_Indiv_Assembly_Protocol wiki!
 ## [pdf of poster](https://github.com/eolesin/AMOR_Indiv_Assembly_Protocol/blob/f8c015fbef5bed0284c01cd139cbe9a3db6ddd75/Poster_EmilyDenny_ISME2022_vsFINAL.pdf) 
 
 ## **Methods**
-![](https://github.com/eolesin/AMOR_Indiv_Assembly_Protocol/blob/2b0472fb865eda80ce39374e5af561676f966aca/Methods_metagenome.drawio.png)
+![](https://github.com/eolesin/AMOR_Indiv_Assembly_Protocol/blob/fde58b8830b3f584f7b7c4b2774b165475138463/Methods_metagenome1.drawio.png)
 
 1. **Sampling** was accomplished over the course of numerous research expeditions to the Arctic Mid-Ocean Ridge by members of the Centre for Deep Sea Research between 2007-2019.
 2. **DNA extraction** was performed using the [DNEasy Powersoil DNA extraction and isolation kit](http://www.stresblackfungi.org/images/Protocols/qiagen_dneasypowersoil_pro.pdf). 
