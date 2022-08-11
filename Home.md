@@ -3,6 +3,9 @@ Welcome to the AMOR_Indiv_Assembly_Protocol wiki!
 # ISME18
 ## [pdf of poster](https://github.com/eolesin/AMOR_Indiv_Assembly_Protocol/blob/f8c015fbef5bed0284c01cd139cbe9a3db6ddd75/Poster_EmilyDenny_ISME2022_vsFINAL.pdf) 
 
+## Methods
+![](https://github.com/eolesin/AMOR_Indiv_Assembly_Protocol/blob/2b0472fb865eda80ce39374e5af561676f966aca/Methods_metagenome.drawio.png)
+
 ## Supporting Figures
 
 ![](https://github.com/eolesin/AMOR_Indiv_Assembly_Protocol/blob/main/PCA_logratio.png)
@@ -17,6 +20,3 @@ Supp. Figure 3. Venn diagram of the overlap of presence of metagenome assembled 
 
 ![](https://github.com/eolesin/AMOR_Indiv_Assembly_Protocol/blob/56eb843634904334113c05d2301949dacdc9ce49/MethylococcalesRot.png)
 Supp. Figure 4. Seven MAGs belonging to the lineage Methylococcales represent the lineage with the most genomes out of the 28 genomes deemed present among all 5 AMOR vent sites. Additive log ratios of these MAG coverages are visualized to demonstrate beta diversity of these 7 MAGs.
-
-## Methods Synopsis
-
